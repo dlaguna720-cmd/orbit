@@ -124,7 +124,15 @@ class Supa:
         if not key.startswith("sb_"):  # older JWT-style keys also go in Authorization; new sb_secret keys must not
             self.h["Authorization"] = f"Bearer {key}"
 
+    COLS = {"id": None, "source": None, "feed": None, "status": "Open", "co": None, "role": None, "type": "Internship",
+            "grp": "ANY", "also": [], "tags": [], "yrs": "????", "pay": None, "loc": None, "due": None, "decide": None,
+            "link": None, "note": None, "org": None, "city": False, "hp": False, "partly": False, "opens": False,
+            "gpa": None, "cit": None, "letters": None, "needs": None, "covered": [], "schools": [],
+            "content_hash": None, "last_seen": None}
+
     def upsert(self, rows):
+        # The database's bulk insert needs every row to have exactly the same fields.
+        rows = [{k: (r.get(k) if r.get(k) is not None else d) for k, d in self.COLS.items()} for r in rows]
         for i in range(0, len(rows), 400):
             r = requests.post(f"{self.base}/listings?on_conflict=id", json=rows[i:i + 400], timeout=60,
                               headers={**self.h, "Prefer": "resolution=merge-duplicates,return=minimal"})

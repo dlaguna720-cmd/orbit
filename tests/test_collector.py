@@ -117,3 +117,17 @@ def test_reminder_items():
     items = reminders.build_items(state, listings, today)
     kinds = sorted((i["id"], i["kind"]) for i in items)
     assert kinds == [("a", "two_days"), ("b", "today"), ("c", "decision")], kinds
+
+
+def test_upsert_rows_share_keys(monkeypatch):
+    sent = []
+    class R:
+        status_code = 201
+        text = ""
+    monkeypatch.setattr(collect.requests, "post", lambda url, json=None, **k: (sent.append(json), R())[1])
+    db = collect.Supa("https://x.supabase.co", "sb_secret_test")
+    assert "Authorization" not in db.h
+    db.upsert([{"id": "a", "source": "greenhouse", "co": "A", "role": "R", "grp": "CS"},
+               {"id": "b", "source": "curated", "co": "B", "role": "S", "grp": "BUS", "partly": True, "schools": ["UCLA"]}])
+    keys = [set(r) for r in sent[0]]
+    assert keys[0] == keys[1] and sent[0][0]["schools"] == [] and sent[0][1]["partly"] is True

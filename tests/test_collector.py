@@ -203,3 +203,9 @@ def test_summary_from_text():
     assert summary_from_text("") == ""
     long = "Intern will " + "do many things " * 40
     assert len(summary_from_text(long)) <= 281
+
+
+def test_summary_trims_leading_punctuation():
+    from classify import summary_from_text
+    s = summary_from_text("In the role, you will build dashboards for the sales team and present to leaders every week.")
+    assert s[0].isupper() and not s.startswith(",")

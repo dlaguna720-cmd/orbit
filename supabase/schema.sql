@@ -103,6 +103,17 @@ drop policy if exists "anyone sends feedback" on public.feedback;
 create policy "anyone sends feedback" on public.feedback for insert with check (true);
 -- (No select policies on search_events, feedback or reminders_sent: only you, in the dashboard, can read them.)
 
+-- Table access for the API. (Row level security above still decides which rows.)
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.listings to anon, authenticated;
+grant all on public.listings to service_role;
+grant select, insert, update, delete on public.user_state to authenticated;
+grant all on public.user_state to service_role;
+grant insert on public.search_events to anon, authenticated;
+grant insert on public.feedback to anon, authenticated;
+grant all on public.search_events, public.feedback, public.reminders_sent to service_role;
+grant usage, select on all sequences in schema public to anon, authenticated, service_role;
+
 -- Handy views for you in the dashboard (Table Editor shows these too).
 create or replace view public.usage_by_major with (security_invoker = true) as
   select grp, count(*) as searches, round(avg(results)) as avg_results,
@@ -112,3 +123,5 @@ create or replace view public.usage_by_major with (security_invoker = true) as
 create or replace view public.listing_counts with (security_invoker = true) as
   select grp, source, count(*) filter (where status <> 'Closed') as open, count(*) as total
   from public.listings group by grp, source order by grp, source;
+
+grant select on public.usage_by_major, public.listing_counts to service_role;

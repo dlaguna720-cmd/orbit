@@ -24,6 +24,10 @@ button{cursor:pointer}
 .btn.primary:hover{background:var(--blue-d)}
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* keep the My list button clear of the host badge in the corner */
+.cart{bottom:78px!important}
+@media (max-width:760px){.cart{bottom:72px!important;right:14px!important}}
 </style>
 </head>
 <body>
@@ -85,7 +89,6 @@ header.top{display:flex;align-items:center;gap:12px;padding:18px 0}
         </svg>
         Orbit
       </div>
-      <span class="sample">Prototype</span>
     </header>
     <div class="intro">
       <div>

@@ -73,7 +73,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:18px 0}
 @keyframes twinkle{to{opacity:.1}}
 @media (max-width:820px){.intro{grid-template-columns:1fr;padding-bottom:64px}.space{width:min(330px,100%)}.intro p{font-size:16px}}
 </style>
-<section class="cover">
+<section class="cover"><canvas id="starCanvas" aria-hidden="true"></canvas>
   <i class="star" style="left:22%;top:92%;animation-delay:1s"></i><i class="star" style="left:34%;top:12%;animation-delay:2s"></i><i class="star" style="left:47%;top:64%;animation-delay:.5s"></i><i class="star" style="left:58%;top:18%;animation-delay:1.5s"></i><i class="star" style="left:72%;top:88%;animation-delay:2.5s"></i><i class="star" style="left:90%;top:14%;animation-delay:.8s"></i><i class="star" style="left:95%;top:60%;animation-delay:3s"></i>
   <div class="wrap">
     <header class="top">
@@ -98,26 +98,10 @@ header.top{display:flex;align-items:center;gap:12px;padding:18px 0}
           <button class="btn primary" id="startBtn">Build my list</button>
           <button class="btn ghost" id="browseBtn">Browse all matches</button>
         </div>
+        <div class="moon-jump"><p>Or jump straight to a major</p><div class="moon-legend" id="moonLegend"></div></div>
         
       </div>
-      <div class="space" aria-hidden="true">
-        <div class="ring r3">
-          <div class="arm" style="transform:rotate(80deg)"><div class="sat"><span class="up" style="transform:rotate(-80deg)"><span class="orb g-CS">Tech</span></span></div></div>
-          <div class="arm" style="transform:rotate(200deg)"><div class="sat"><span class="up" style="transform:rotate(-200deg)"><span class="orb g-BIO">Health</span></span></div></div>
-          <div class="arm" style="transform:rotate(320deg)"><div class="sat"><span class="up" style="transform:rotate(-320deg)"><span class="orb g-COM">Media</span></span></div></div>
-          <div class="arm" style="transform:rotate(140deg)"><div class="sat"><span class="up"><span class="orb moon b"></span></span></div></div>
-        </div>
-        <div class="ring r2">
-          <div class="arm" style="transform:rotate(30deg)"><div class="sat"><span class="up" style="transform:rotate(-30deg)"><span class="orb g-SCI">Research</span></span></div></div>
-          <div class="arm" style="transform:rotate(150deg)"><div class="sat"><span class="up" style="transform:rotate(-150deg)"><span class="orb g-ART">Design</span></span></div></div>
-          <div class="arm" style="transform:rotate(270deg)"><div class="sat"><span class="up" style="transform:rotate(-270deg)"><span class="orb g-POL">Policy</span></span></div></div>
-        </div>
-        <div class="ring r1">
-          <div class="arm"><div class="sat"><span class="up"><span class="orb g-BUS">Finance</span></span></div></div>
-          <div class="arm" style="transform:rotate(180deg)"><div class="sat"><span class="up"><span class="orb moon"></span></span></div></div>
-        </div>
-        <div class="planet"><i></i><i></i><i></i></div>
-        <div class="pring"></div>
+      <div class="hero-planet"><canvas id="planetCanvas" role="img" aria-label="A planet with one moon for each major. Moon size shows how many internships are open."></canvas><div class="moon-tip" id="moonTip" aria-hidden="true"></div></div>
       </div>
     </div>
   </div>
@@ -1484,5 +1468,88 @@ if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.cl
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="orbit-cloud.js"></script>
+<!--hero-start-->
+<style>
+.cover{background:#1f44d6;background-image:radial-gradient(760px 520px at 78% 50%,#3557f0 0,rgba(53,87,240,0) 70%),radial-gradient(900px 600px at 0% 120%,#152f9e 0,rgba(21,47,158,0) 70%)!important}
+#starCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.cover .wrap{position:relative;z-index:1}
+.cover .intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center;gap:24px}
+.hero-planet{position:relative;width:100%;height:460px;margin:-40px 0 -30px}
+.hero-planet canvas{width:100%;height:100%;display:block;cursor:default;touch-action:pan-y}
+.moon-tip{position:absolute;left:0;top:0;pointer-events:none;background:#fff;color:#17191f;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.35;white-space:nowrap;box-shadow:0 10px 30px rgba(9,18,74,.35);opacity:0;transform:translate(-50%,-100%) translateY(-6px);transition:opacity .18s ease,transform .18s ease}
+.moon-tip.on{opacity:1;transform:translate(-50%,-100%) translateY(-14px)}
+.moon-tip b{display:flex;align-items:center;gap:7px;font-size:14px}
+.moon-tip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.moon-tip small{display:block;color:#5b5f6b;font-size:12px;margin-top:2px}
+.moon-jump{margin-top:26px}
+.moon-jump>p{font-size:13px;color:#c9d3ff;margin:0 0 8px;letter-spacing:.01em}
+.moon-legend{display:flex;flex-wrap:wrap;gap:6px;max-width:560px}
+.moon-legend button{font:inherit;font-size:12px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 10px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .15s}
+.moon-legend button:hover,.moon-legend button:focus-visible,.moon-legend button.on{background:rgba(255,255,255,.24);outline:none}
+.moon-legend button span{width:8px;height:8px;border-radius:50%}
+.moon-legend button em{font-style:normal;opacity:.75}
+@media (max-width:820px){.cover .intro{grid-template-columns:1fr!important}.hero-planet{display:block!important;height:250px;margin:-10px 0 -6px;order:-1}.moon-jump{margin-top:20px}}
+</style>
+<script>
+(function(){
+const COLORS={CS:"#9b7bff",BUS:"#0d1440",ENG:"#ff8a3d",ART:"#ff5fae",POL:"#ff5b61",COM:"#ffc43d",SCI:"#2ec5f0",BIO:"#1fcf9d",PSY:"#e06bd0",EDU:"#7fd13b"};
+const NAMES={CS:"Tech and data",BUS:"Business",ENG:"Engineering",ART:"Arts and design",POL:"Law and policy",COM:"Media",SCI:"Science",BIO:"Bio and health",PSY:"Psychology",EDU:"Education"};
+const ORDER=["CS","BUS","ENG","ART","POL","COM","SCI","BIO","PSY","EDU"];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const host=document.querySelector(".hero-planet"),cv=document.getElementById("planetCanvas"),tip=document.getElementById("moonTip"),legend=document.getElementById("moonLegend");
+const sc=document.getElementById("starCanvas"),cover=document.querySelector(".cover");
+if(!host||!cv)return;
+const g=cv.getContext("2d"),sg=sc.getContext("2d");
+let W=0,H=0,SW=0,SH=0,dpr=1,t=0,speed=1,hover=null,pinned=null,mx=-1e4,my=-1e4,px=0,py=0,spot=0,spotT=0,idleT=0;
+const counts={};
+function recount(){ORDER.forEach(k=>counts[k]=0);try{(typeof all==="function"?all():LISTINGS).forEach(l=>{if(counts[l.group]!=null)counts[l.group]++})}catch(e){}}
+recount();setInterval(recount,3000);
+const moons=ORDER.map((k,i)=>({k,ring:i%3,a:i*2.39,sp:[0.0042,0.0031,0.0023][i%3]*(1+(i%2)*0.18),hi:0}));
+const stars=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),z:Math.random(),tw:Math.random()*6.28}));
+let shoot=null;
+function size(){dpr=Math.min(2,devicePixelRatio||1);const r=host.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+const c=cover.getBoundingClientRect();SW=c.width;SH=c.height;sc.width=SW*dpr;sc.height=SH*dpr;sg.setTransform(dpr,0,0,dpr,0,0);if(reduce)frame()}
+function geo(){const R=Math.min(W*0.15,H*0.2,96);return{cx:W*0.5+px*10,cy:H*0.5+py*8,R,rings:[R*1.75,R*2.25,R*2.75],tilt:0.34}}
+function mpos(m,G){const r=G.rings[m.ring],s=Math.sin(m.a);return{x:G.cx+Math.cos(m.a)*r,y:G.cy+s*r*G.tilt,z:s}}
+function mrad(m,G,z){const n=counts[m.k]||1;return(4.5+Math.sqrt(n)*0.95)*(G.R/92)*(0.72+0.38*(z+1)/2)*(1+m.hi*0.35)}
+function drawStars(){sg.clearRect(0,0,SW,SH);const c=cover.getBoundingClientRect();const lx=mx+host.getBoundingClientRect().left-c.left,ly=my+host.getBoundingClientRect().top-c.top;
+stars.forEach(s=>{let x=s.x*SW-px*14*s.z,y=s.y*SH-py*10*s.z;const dx=lx-x,dy=ly-y,d=Math.hypot(dx,dy);if(d<200&&d>1){const p=(200-d)/200*22*s.z;x+=dx/d*p;y+=dy/d*p}
+const a=0.18+s.z*0.55*(0.75+0.25*Math.sin(t*0.03+s.tw));sg.fillStyle="rgba(255,255,255,"+a.toFixed(3)+")";const sz=0.6+s.z*1.5;sg.beginPath();sg.arc(x,y,sz,0,6.283);sg.fill()});
+if(!reduce){if(!shoot&&Math.random()<0.004)shoot={x:Math.random()*SW*0.7,y:Math.random()*SH*0.4,l:0};if(shoot){shoot.l+=1;const k=shoot.l;const x=shoot.x+k*9,y=shoot.y+k*3.2;const gr=sg.createLinearGradient(x-80,y-28,x,y);gr.addColorStop(0,"rgba(255,255,255,0)");gr.addColorStop(1,"rgba(255,255,255,.85)");sg.strokeStyle=gr;sg.lineWidth=1.6;sg.beginPath();sg.moveTo(x-80,y-28);sg.lineTo(x,y);sg.stroke();if(k>45)shoot=null}}}
+function orbitPaths(G,front){G.rings.forEach((r,i)=>{g.strokeStyle="rgba(255,255,255,"+(front?0.22:0.12)+")";g.lineWidth=1;g.setLineDash(i===1?[2,6]:[]);g.beginPath();g.ellipse(G.cx,G.cy,r,r*G.tilt,0,front?0:Math.PI,front?Math.PI:2*Math.PI);g.stroke()});g.setLineDash([])}
+function ring(G,front){const rx=G.R*1.62,ry=G.R*0.42,rot=-0.32;[[1,0.9,"#fff6d6",6],[0.86,0.55,"#ffe9a3",3],[1.1,0.35,"#ffffff",1.5]].forEach(([s,a,c,w])=>{g.strokeStyle=c;g.globalAlpha=a*(front?1:0.6);g.lineWidth=w*(G.R/92);g.beginPath();g.ellipse(G.cx,G.cy,rx*s,ry*s,rot,front?0:Math.PI,front?Math.PI:2*Math.PI);g.stroke()});g.globalAlpha=1}
+function planet(G){const{cx,cy,R}=G;const glow=g.createRadialGradient(cx,cy,R*0.8,cx,cy,R*2.1);glow.addColorStop(0,"rgba(255,214,80,.28)");glow.addColorStop(1,"rgba(255,214,80,0)");g.fillStyle=glow;g.beginPath();g.arc(cx,cy,R*2.1,0,6.283);g.fill();
+g.save();g.beginPath();g.arc(cx,cy,R,0,6.283);g.clip();const base=g.createRadialGradient(cx-R*0.4,cy-R*0.45,R*0.1,cx,cy,R*1.05);base.addColorStop(0,"#fff1b0");base.addColorStop(0.45,"#ffd23f");base.addColorStop(1,"#e9a81a");g.fillStyle=base;g.fillRect(cx-R,cy-R,R*2,R*2);
+const off=(t*0.25)%(R*2);[[-0.55,0.1,"#f6b92a"],[-0.18,0.16,"#f9c53a"],[0.2,0.09,"#eda623"],[0.48,0.13,"#f5b52b"]].forEach(([y,h,c],i)=>{g.fillStyle=c;g.globalAlpha=0.55;g.beginPath();for(let x=-R;x<=R;x+=4){const yy=cy+y*R+Math.sin((x+off+i*40)/R*2.2)*R*0.025;x===-R?g.moveTo(cx+x,yy):g.lineTo(cx+x,yy)}for(let x=R;x>=-R;x-=4){g.lineTo(cx+x,cy+(y+h)*R+Math.sin((x+off+i*40)/R*2.2+0.6)*R*0.02)}g.fill()});g.globalAlpha=1;
+const st=g.createRadialGradient(cx-R*0.35+(t*0.12)%(R*2)-R,cy+R*0.1,1,cx-R*0.35+(t*0.12)%(R*2)-R,cy+R*0.1,R*0.16);st.addColorStop(0,"rgba(214,120,20,.55)");st.addColorStop(1,"rgba(214,120,20,0)");g.fillStyle=st;g.fillRect(cx-R,cy-R,R*2,R*2);
+const sh=g.createRadialGradient(cx-R*0.55,cy-R*0.6,R*0.6,cx-R*0.2,cy-R*0.25,R*1.55);sh.addColorStop(0,"rgba(20,30,110,0)");sh.addColorStop(0.7,"rgba(20,30,110,0)");sh.addColorStop(1,"rgba(20,30,110,.55)");g.fillStyle=sh;g.fillRect(cx-R,cy-R,R*2,R*2);g.restore();
+g.strokeStyle="rgba(255,250,220,.55)";g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,R-0.5,3.6,5.4);g.stroke()}
+function moon(m,G){const p=mpos(m,G),r=mrad(m,G,p.z);m.p=p;m.r=r;const c=COLORS[m.k];const dim=p.z<0?0.62:1;
+if(m===hover||m===pinned||m.hi>0.05){g.strokeStyle="rgba(255,255,255,"+(0.35+0.5*m.hi)+")";g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,r+6+Math.sin(t*0.08)*1.5,0,6.283);g.stroke()}
+g.globalAlpha=dim;const gr=g.createRadialGradient(p.x-r*0.4,p.y-r*0.45,r*0.15,p.x,p.y,r);gr.addColorStop(0,lighten(c));gr.addColorStop(1,c);g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,r,0,6.283);g.fill();
+g.fillStyle="rgba(10,16,70,.28)";g.beginPath();g.arc(p.x+r*0.28,p.y+r*0.22,r*0.86,0,6.283);g.arc(p.x,p.y,r,0,6.283,true);g.fill();g.globalAlpha=1}
+function lighten(h){const n=parseInt(h.slice(1),16),r=n>>16,gg=n>>8&255,b=n&255,f=v=>Math.round(v+(255-v)*0.45);return"rgb("+f(r)+","+f(gg)+","+f(b)+")"}
+function label(m){if(!m||!m.p){tip.classList.remove("on");return}const n=counts[m.k]||0;tip.innerHTML='<b><i style="background:'+COLORS[m.k]+'"></i>'+NAMES[m.k]+'</b><small>'+n+(n===1?" internship":" internships")+' open now · click to see them</small>';tip.style.left=Math.max(tip.offsetWidth/2+6,Math.min(W-tip.offsetWidth/2-6,m.p.x))+"px";tip.style.top=(m.p.y-m.r)+"px";tip.classList.add("on")}
+function frame(){const G=geo();g.clearRect(0,0,W,H);drawStars();
+const back=moons.filter(m=>Math.sin(m.a)<0),front=moons.filter(m=>Math.sin(m.a)>=0);
+orbitPaths(G,false);back.sort((a,b)=>Math.sin(a.a)-Math.sin(b.a)).forEach(m=>moon(m,G));ring(G,false);planet(G);ring(G,true);orbitPaths(G,true);front.sort((a,b)=>Math.sin(a.a)-Math.sin(b.a)).forEach(m=>moon(m,G));
+const show=hover||pinned||(idleT>90?moons[spot]:null);label(show);
+[...legend.children].forEach(b=>b.classList.toggle("on",!!(show&&b.dataset.k===show.k)))}
+function tick(){t++;idleT++;speed+=((hover?0.12:1)-speed)*0.06;px+=((mx>-1e3?(mx/W-0.5):0)-px)*0.04;py+=((my>-1e3?(my/H-0.5):0)-py)*0.04;
+if(idleT>90&&!hover&&!pinned){spotT++;if(spotT>200){spotT=0;spot=(spot+1)%moons.length}}
+moons.forEach(m=>{m.a+=m.sp*speed;const want=(m===hover||m===pinned||(idleT>90&&!hover&&!pinned&&m===moons[spot]))?1:0;m.hi+=(want-m.hi)*0.12});frame();requestAnimationFrame(tick)}
+function hit(e){const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;let best=null;moons.forEach(m=>{if(!m.p)return;const d=Math.hypot(m.p.x-mx,m.p.y-my);if(d<m.r+10&&(!best||m.p.z>best.p.z))best=m});return best}
+function openGroup(k){try{state.profile.major=k;state.example=false;state.view="you";commit()}catch(e){}const bar=document.querySelector(".bar");bar&&bar.scrollIntoView({behavior:"smooth",block:"start"})}
+cv.addEventListener("pointermove",e=>{hover=hit(e);idleT=0;cv.style.cursor=hover?"pointer":"default";if(reduce)frame()});
+cv.addEventListener("pointerleave",()=>{hover=null;mx=my=-1e4;if(reduce)frame()});
+cv.addEventListener("click",e=>{const m=hit(e);if(m)openGroup(m.k)});
+cover.addEventListener("pointermove",e=>{if(e.target===cv)return;const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+ORDER.forEach(k=>{const b=document.createElement("button");b.type="button";b.dataset.k=k;b.innerHTML='<span style="background:'+COLORS[k]+'"></span>'+NAMES[k];b.setAttribute("aria-label","Show "+NAMES[k]+" internships");
+b.addEventListener("mouseenter",()=>{pinned=moons.find(m=>m.k===k);idleT=0;if(reduce)frame()});b.addEventListener("focus",()=>{pinned=moons.find(m=>m.k===k);if(reduce)frame()});
+b.addEventListener("mouseleave",()=>{pinned=null});b.addEventListener("blur",()=>{pinned=null});b.addEventListener("click",()=>openGroup(k));legend.appendChild(b)});
+addEventListener("resize",size);size();if(reduce){frame()}else requestAnimationFrame(tick);
+})();
+</script>
+<!--hero-end-->
 </body>
 </html>

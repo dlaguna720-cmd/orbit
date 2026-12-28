@@ -34,7 +34,7 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
-def fetch_companies(companies, workers=8):
+def fetch_companies(companies, workers=6):
     rows, ok, dead, errors = [], set(), [], []
 
     def one(c):
@@ -158,6 +158,27 @@ class Supa:
                                headers={**self.h, "Prefer": "return=minimal"}, timeout=60)
             r.raise_for_status()
 
+    def all_open(self):
+        out, start = [], 0
+        while True:
+            r = requests.get(f"{self.base}/listings", params={"select": "*", "status": "neq.Closed", "order": "id"},
+                             headers={**self.h, "Range": f"{start}-{start + 999}"}, timeout=60)
+            r.raise_for_status()
+            page = r.json()
+            out += page
+            if len(page) < 1000:
+                return out
+            start += 1000
+
+    def close_stale(self, days=7):
+        from datetime import timedelta
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+        r = requests.patch(f"{self.base}/listings?last_seen=lt.{cutoff}&status=neq.Closed&source=neq.curated",
+                           json={"status": "Closed", "closed_reason": f"not seen on its board for {days} days"},
+                           headers={**self.h, "Prefer": "return=representation"}, timeout=60)
+        r.raise_for_status()
+        return len(r.json())
+
     def close_past_due(self):
         r = requests.patch(f"{self.base}/listings?due=lt.{date.today().isoformat()}&status=neq.Closed",
                            json={"status": "Closed", "closed_reason": "deadline passed"},
@@ -224,12 +245,17 @@ def main():
             db.close(gone, "no longer posted")
         closed_missing = len(gone)
         closed_due = db.close_past_due()
+        closed_stale = db.close_stale(days=7)
+        closed_missing += closed_stale
+        # The site's backup copy comes from everything open in the database, not just this run,
+        # so one board having a bad night never shrinks it.
+        open_rows = [r for r in db.all_open() if r.get("status") != "Closed"]
 
     # Files: a static copy the site can fall back to, and a plain report.
     (out / "listings.json").write_text(json.dumps([to_site(r) for r in open_rows], ensure_ascii=False))
     by_src = collections.Counter(r["source"] for r in open_rows)
     by_grp = collections.Counter(r["grp"] for r in open_rows)
-    fr = sum(1 for r in open_rows if r["yrs"][0] == "Y")
+    fr = sum(1 for r in open_rows if (r.get("yrs") or "?")[0] == "Y")
     rep = [f"# Orbit collector run, {started:%Y-%m-%d %H:%M} UTC", "",
            f"Open listings: **{len(open_rows)}** (freshmen can apply to {fr})", "",
            "| Source | Open |", "|---|---|"] + [f"| {k} | {v} |" for k, v in by_src.most_common()] + \

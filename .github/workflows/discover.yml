@@ -30,6 +30,7 @@ jobs:
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
         run: |
+          sleep 90   # let the job boards' rate limits reset after discovery
           python collector/collect.py
           echo "" >> "$GITHUB_STEP_SUMMARY"; cat out/report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Save the new company list and listings

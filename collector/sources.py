@@ -15,7 +15,15 @@ TIMEOUT = 25
 
 
 def _get(url, **kw):
-    r = requests.get(url, headers={**UA, **kw.pop("headers", {})}, timeout=TIMEOUT, **kw)
+    import time
+    headers = {**UA, **kw.pop("headers", {})}
+    for attempt in range(4):
+        r = requests.get(url, headers=headers, timeout=TIMEOUT, **kw)
+        if r.status_code not in (429, 502, 503):
+            break
+        # Rate limited or busy: wait as the server asks (or back off), then try again.
+        wait = r.headers.get("Retry-After")
+        time.sleep(min(60, int(wait)) if wait and wait.isdigit() else 5 * (attempt + 1))
     if r.status_code == 404:
         raise LookupError("board not found (404)")
     r.raise_for_status()

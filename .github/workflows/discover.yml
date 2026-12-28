@@ -1,0 +1,41 @@
+name: Discover new companies
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "17 12 * * 0"   # Sundays 4:17 AM Pacific: re-test candidates.txt for boards that appeared
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyyaml
+      - name: Test candidate companies
+        run: |
+          python collector/discover.py
+          cat out/discover.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Collect listings from the bigger list
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+          USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
+          USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
+        run: |
+          python collector/collect.py
+          echo "" >> "$GITHUB_STEP_SUMMARY"; cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the new company list and listings
+        run: |
+          cp out/listings.json site/listings.json
+          git config user.name "orbit-bot"
+          git config user.email "orbit-bot@users.noreply.github.com"
+          git add collector/companies.yaml site/listings.json
+          git diff --cached --quiet || git commit -m "Discovery: add new company job boards" && git push

@@ -1,0 +1,973 @@
+# Companies and organizations to test. "Name | major groups". The discovery job keeps only those whose
+# job board actually exists. Add more any time; duplicates and ones already in companies.yaml are skipped.
+# --- Finance, banking, insurance, fintech
+Jane Street|BUS,CS
+Five Rings|BUS,CS
+Optiver|BUS,CS
+Hudson River Trading|BUS,CS
+Squarepoint Capital|BUS,CS
+Flow Traders|BUS
+Akuna Capital|BUS,CS
+Chicago Trading Company|BUS
+Belvedere Trading|BUS
+Geneva Trading|BUS
+XTX Markets|BUS,CS
+Radix Trading|BUS,CS
+Valkyrie Trading|BUS
+Arrowstreet Capital|BUS
+AQR|BUS,CS
+Man Group|BUS
+Schonfeld|BUS
+Balyasny|BUS
+ExodusPoint|BUS
+Verition|BUS
+Marshall Wace|BUS
+Jump Trading|BUS,CS
+Wellington Management|BUS
+PIMCO|BUS
+Vanguard|BUS
+Nuveen|BUS
+Neuberger Berman|BUS
+Lazard|BUS
+Evercore|BUS
+Moelis|BUS
+PJT Partners|BUS
+Houlihan Lokey|BUS
+Guggenheim Partners|BUS
+Jefferies|BUS
+Piper Sandler|BUS
+William Blair|BUS
+Raymond James|BUS
+Stifel|BUS
+Robert W Baird|BUS
+Cowen|BUS
+Rothschild|BUS
+Centerview Partners|BUS
+Perella Weinberg|BUS
+Greenhill|BUS
+General Atlantic|BUS
+Vista Equity Partners|BUS
+Thoma Bravo|BUS
+Silver Lake|BUS
+TPG|BUS
+Bain Capital|BUS
+Warburg Pincus|BUS
+Insight Partners|BUS
+Andreessen Horowitz|BUS,CS
+Sequoia Capital|BUS
+Lightspeed|BUS
+Accel|BUS
+General Catalyst|BUS
+Index Ventures|BUS
+Bessemer Venture Partners|BUS
+Y Combinator|BUS,CS
+Morningstar|BUS
+MSCI|BUS
+S&P Global|BUS
+Moody's|BUS
+FactSet|BUS,CS
+PitchBook|BUS
+Bloomberg|BUS,COM
+Nasdaq|BUS,CS
+Intercontinental Exchange|BUS
+CME Group|BUS
+Cboe|BUS
+Charles Schwab|BUS
+Fidelity|BUS
+Ameriprise|BUS
+Northwestern Mutual|BUS
+State Farm|BUS
+Progressive|BUS
+Allstate|BUS
+Lemonade|BUS,CS
+Root Insurance|BUS
+Hippo|BUS
+Oscar Health|BUS,BIO
+Clover Health|BUS,BIO
+Stash|BUS
+Acorns|BUS
+Public|BUS
+Webull|BUS
+eToro|BUS
+Wise|BUS
+Revolut|BUS
+Monzo|BUS
+Nubank|BUS
+Klarna|BUS,CS
+Square|BUS,CS
+Block|BUS,CS
+Toast|BUS
+Bill|BUS
+Navan|BUS
+Rippling|BUS,CS
+Gusto|BUS
+Justworks|BUS,PSY
+Deel|BUS
+Remote|BUS
+Pilot|BUS
+Bench|BUS
+Brex|BUS
+Mercury|BUS
+Ramp|BUS
+Airwallex|BUS
+Payoneer|BUS
+Checkout.com|BUS
+Adyen|BUS,CS
+Stripe|BUS,CS
+Plaid|BUS,CS
+Chime|BUS
+Current|BUS
+Varo|BUS
+Dave|BUS
+MoneyLion|BUS
+Upstart|BUS,CS
+LendingClub|BUS
+Credit Karma|BUS
+Betterment|BUS
+Wealthsimple|BUS
+Carta|BUS
+AngelList|BUS
+Addepar|BUS,CS
+Envestnet|BUS
+iCapital|BUS
+Ripple|BUS,CS
+Circle|BUS,CS
+Gemini|BUS
+Anchorage Digital|BUS
+Fireblocks|BUS,CS
+Consensys|CS
+Alchemy|CS
+OpenSea|CS,ART
+Chainlink Labs|CS
+Paxos|BUS
+# --- Consulting, accounting, professional services
+Boston Consulting Group|BUS
+Bain|BUS
+Accenture|BUS,CS
+Deloitte|BUS
+KPMG|BUS
+Grant Thornton|BUS
+RSM|BUS
+BDO|BUS
+Baker Tilly|BUS
+Crowe|BUS
+Moss Adams|BUS
+CohnReznick|BUS
+Marcum|BUS
+Eide Bailly|BUS
+Plante Moran|BUS
+Alvarez and Marsal|BUS
+FTI Consulting|BUS
+AlixPartners|BUS
+Huron|BUS
+Guidehouse|BUS,POL
+Booz Allen Hamilton|BUS,CS,POL
+Navigant|BUS
+Kearney|BUS
+Roland Berger|BUS
+Simon-Kucher|BUS
+ZS Associates|BUS,BIO
+Putnam Associates|BUS,BIO
+Trinity Life Sciences|BUS,BIO
+Clarivate|BUS
+Gartner|BUS
+Forrester|BUS
+Nielsen|BUS,PSY
+Ipsos|PSY,BUS
+Kantar|PSY,BUS
+YouGov|PSY,POL
+Morning Consult|PSY,POL
+Bates White|BUS
+Charles River Associates|BUS
+Compass Lexecon|BUS
+Cornerstone Research|BUS
+NERA|BUS
+Edgeworth Economics|BUS
+Brattle Group|BUS,SCI
+# --- Tech: big and growth
+Google|CS
+Microsoft|CS
+Amazon|CS,BUS
+Apple|CS,ENG
+Meta|CS
+Netflix|CS,COM
+Nvidia|CS,ENG
+Salesforce|CS,BUS
+Adobe|CS,ART
+Intuit|CS,BUS
+Oracle|CS
+IBM|CS
+Cisco|CS,ENG
+Uber|CS,BUS
+Airbnb|CS,BUS
+DoorDash|CS,BUS
+Lyft|CS
+Snap|CS,ART
+Pinterest|CS,ART
+Reddit|CS,COM
+Discord|CS
+Dropbox|CS
+Box|CS
+Atlassian|CS
+Asana|CS
+Notion|CS
+Figma|ART,CS
+Canva|ART,CS
+Miro|CS,ART
+Airtable|CS
+Zapier|CS
+Webflow|CS,ART
+Framer|ART,CS
+Squarespace|ART,CS
+Wix|CS,ART
+Shopify|CS,BUS
+Etsy|CS,ART
+eBay|CS,BUS
+Instacart|CS,BUS
+Grubhub|CS,BUS
+Chewy|BUS
+Wayfair|BUS,CS
+Peloton|CS,BUS
+Strava|CS
+Duolingo|CS,EDU
+Quizlet|EDU,CS
+Chegg|EDU,CS
+Coursera|EDU,CS
+Udemy|EDU,CS
+Khan Academy|EDU
+Brilliant|EDU,CS
+Outschool|EDU
+Handshake|EDU,CS
+Course Hero|EDU
+Kahoot|EDU
+ClassDojo|EDU,CS
+Newsela|EDU
+Amplify|EDU
+Instructure|EDU,CS
+PowerSchool|EDU,CS
+2U|EDU
+Guild|EDU,BUS
+Masterclass|EDU,COM
+Grammarly|CS,COM
+Calendly|CS
+Loom|CS
+Zoom|CS
+Slack|CS
+Twilio|CS
+Okta|CS
+CrowdStrike|CS
+Palo Alto Networks|CS
+Zscaler|CS
+SentinelOne|CS
+Snyk|CS
+1Password|CS
+Wiz|CS
+Tanium|CS
+Rapid7|CS
+Cloudflare|CS
+Fastly|CS
+Akamai|CS
+DigitalOcean|CS
+Vercel|CS
+Netlify|CS
+Supabase|CS
+PlanetScale|CS
+Neon|CS
+Cockroach Labs|CS
+MongoDB|CS
+Elastic|CS
+Confluent|CS
+Databricks|CS
+Snowflake|CS
+dbt Labs|CS
+Fivetran|CS
+Starburst|CS
+Hightouch|CS
+Segment|CS
+Amplitude|CS
+Mixpanel|CS
+Heap|CS
+PostHog|CS
+Datadog|CS
+New Relic|CS
+Grafana Labs|CS
+Sentry|CS
+PagerDuty|CS
+HashiCorp|CS
+GitLab|CS
+GitHub|CS
+JetBrains|CS
+Postman|CS
+Retool|CS
+Replit|CS
+Sourcegraph|CS
+Linear|CS
+Figure|ENG,CS
+Scale AI|CS
+Anthropic|CS
+OpenAI|CS
+Cohere|CS
+Hugging Face|CS
+Perplexity|CS
+Character AI|CS
+Runway|ART,CS
+Midjourney|ART,CS
+Stability AI|CS,ART
+Jasper|CS,COM
+Glean|CS
+Harvey|POL,CS
+Hebbia|CS,BUS
+Abridge|CS,BIO
+Ambience Healthcare|CS,BIO
+Hippocratic AI|CS,BIO
+Weights and Biases|CS
+Pinecone|CS
+LangChain|CS
+Together AI|CS
+Fireworks AI|CS
+Modal|CS
+Baseten|CS
+Lambda|CS
+CoreWeave|CS
+Cerebras|ENG,CS
+SambaNova|ENG,CS
+Groq|ENG,CS
+Tenstorrent|ENG,CS
+SiFive|ENG
+Rivos|ENG
+Ampere|ENG
+Lattice Semiconductor|ENG
+Marvell|ENG
+Qualcomm|ENG,CS
+AMD|ENG,CS
+Intel|ENG,CS
+Micron|ENG
+Texas Instruments|ENG
+Analog Devices|ENG
+Applied Materials|ENG
+Lam Research|ENG
+KLA|ENG
+ASML|ENG
+Samsara|ENG,CS
+Verkada|ENG,CS
+Ring|ENG
+Sonos|ENG,ART
+GoPro|ENG,ART
+Garmin|ENG
+Fitbit|ENG
+Oura|ENG,BIO
+Whoop|BIO,CS
+Roku|CS,COM
+Spotify|CS,COM
+SoundCloud|CS,COM
+Patreon|CS,COM
+Substack|COM,CS
+Medium|COM,CS
+Twitch|CS,COM
+Riot Games|CS,ART
+Epic Games|CS,ART
+Blizzard|CS,ART
+Activision|CS,ART
+Electronic Arts|CS,ART
+Ubisoft|CS,ART
+Bungie|CS,ART
+Valve|CS,ART
+Unity|CS,ART
+Niantic|CS,ART
+Scopely|CS,ART
+Zynga|CS,ART
+Supercell|CS,ART
+Roblox|CS,ART
+Discord|CS
+Nintendo|CS,ART
+Sony Interactive Entertainment|CS,ART
+# --- Engineering, aerospace, energy, climate, manufacturing
+Boeing|ENG
+Lockheed Martin|ENG
+Northrop Grumman|ENG
+Raytheon|ENG
+General Dynamics|ENG
+L3Harris|ENG
+BAE Systems|ENG
+Blue Origin|ENG
+Firefly Aerospace|ENG
+ABL Space|ENG
+Axiom Space|ENG
+Vast|ENG
+Sierra Space|ENG
+Planet|ENG,SCI
+Spire|ENG
+Capella Space|ENG
+Hermeus|ENG
+Reliable Robotics|ENG
+Skydio|ENG,CS
+Shield AI|ENG,CS
+Anduril|ENG,CS
+Saronic|ENG
+Hadrian|ENG
+Divergent|ENG
+Machina Labs|ENG
+Formlabs|ENG
+Markforged|ENG
+Desktop Metal|ENG
+Carbon|ENG
+Boston Dynamics|ENG,CS
+Agility Robotics|ENG
+Figure AI|ENG,CS
+1X|ENG
+Apptronik|ENG
+Sanctuary AI|ENG
+Covariant|ENG,CS
+Nimble|ENG
+Locus Robotics|ENG
+Symbotic|ENG
+Zipline|ENG
+Wing|ENG
+Joby|ENG
+Archer|ENG
+Beta Technologies|ENG
+Wisk|ENG
+Electra|ENG
+Heart Aerospace|ENG
+ZeroAvia|ENG
+Waymo|ENG,CS
+Aurora|ENG,CS
+Kodiak Robotics|ENG,CS
+Plus|ENG,CS
+Waabi|CS
+Nuro|ENG,CS
+Motional|ENG,CS
+Tesla|ENG
+Rivian|ENG
+Lucid|ENG
+Polestar|ENG
+Scout Motors|ENG
+Harbinger|ENG
+Ford|ENG
+General Motors|ENG
+Stellantis|ENG
+Toyota Research Institute|ENG,CS
+Honda Research Institute|ENG
+Hyundai|ENG
+Bosch|ENG
+Siemens|ENG
+GE Aerospace|ENG
+GE Vernova|ENG,SCI
+Honeywell|ENG
+Emerson|ENG
+Rockwell Automation|ENG
+Schneider Electric|ENG
+ABB|ENG
+Eaton|ENG
+Cummins|ENG
+Caterpillar|ENG
+Deere|ENG
+3M|ENG,SCI
+Dow|ENG,SCI
+DuPont|ENG,SCI
+BASF|ENG,SCI
+Corning|ENG,SCI
+Redwood Materials|ENG,SCI
+Sila|ENG,SCI
+QuantumScape|ENG,SCI
+Solid Power|ENG,SCI
+Form Energy|ENG,SCI
+ESS Inc|ENG,SCI
+Fluence|ENG,SCI
+Stem|ENG,SCI
+Octopus Energy|SCI,BUS
+Arcadia|SCI,BUS
+Palmetto|SCI,BUS
+Sunrun|SCI,BUS
+Tesla Energy|ENG,SCI
+Enphase|ENG
+SolarEdge|ENG
+First Solar|ENG,SCI
+NextEra Energy|ENG,SCI
+Commonwealth Fusion|ENG,SCI
+Helion|ENG,SCI
+TAE Technologies|ENG,SCI
+Zap Energy|ENG,SCI
+Oklo|ENG,SCI
+X-energy|ENG,SCI
+Kairos Power|ENG,SCI
+TerraPower|ENG,SCI
+Fervo Energy|ENG,SCI
+Quaise Energy|ENG,SCI
+Heirloom|SCI
+Climeworks|SCI
+CarbonCapture|SCI
+Charm Industrial|SCI
+Twelve|SCI,ENG
+Electric Hydrogen|ENG,SCI
+Boston Metal|ENG,SCI
+Sublime Systems|ENG,SCI
+Pachama|SCI,CS
+Watershed|SCI,CS
+Persefoni|SCI,BUS
+Sweep|SCI
+Rewiring America|SCI,POL
+Span|ENG
+Crusoe|ENG,CS
+Intersect Power|SCI,ENG
+AES|SCI,ENG
+Ørsted|SCI,ENG
+Brightline|ENG
+AECOM|ENG,SCI
+Jacobs|ENG,SCI
+WSP|ENG,SCI
+Stantec|ENG,SCI
+Arup|ENG,ART
+HDR|ENG
+Black and Veatch|ENG
+Burns and McDonnell|ENG
+Kiewit|ENG
+Bechtel|ENG
+Turner Construction|ENG
+Skanska|ENG
+Mortenson|ENG,BUS
+DPR Construction|ENG
+Gensler|ART,ENG
+HOK|ART,ENG
+Perkins and Will|ART,ENG
+SOM|ART,ENG
+Populous|ART
+Tetra Tech|ENG,SCI
+GHD|ENG,SCI
+Ramboll|SCI,ENG
+Langan|SCI,ENG
+Haley and Aldrich|SCI,ENG
+Geosyntec|SCI,ENG
+Brown and Caldwell|SCI,ENG
+Carollo|ENG,SCI
+# --- Biology, health, pharma, biotech
+Genentech|BIO
+Amgen|BIO
+Gilead|BIO
+Regeneron|BIO
+Vertex|BIO
+Moderna|BIO
+BioNTech|BIO
+Biogen|BIO
+Illumina|BIO,CS
+10x Genomics|BIO
+Twist Bioscience|BIO
+Ginkgo Bioworks|BIO
+Recursion|BIO,CS
+Insitro|BIO,CS
+Tempus|BIO,CS
+Flatiron Health|BIO,CS
+Benchling|BIO,CS
+Color|BIO
+Grail|BIO
+Guardant Health|BIO
+Natera|BIO
+Invitae|BIO
+Exact Sciences|BIO
+Freenome|BIO,CS
+Arcadia Science|BIO
+Altos Labs|BIO
+Calico|BIO
+Arc Institute|BIO
+Chan Zuckerberg Biohub|BIO
+Chan Zuckerberg Initiative|BIO,EDU
+Broad Institute|BIO
+Allen Institute|BIO
+Salk Institute|BIO
+Scripps Research|BIO
+Fred Hutch|BIO
+St Jude|BIO
+Mayo Clinic|BIO
+Kaiser Permanente|BIO
+One Medical|BIO
+Forward|BIO
+Carbon Health|BIO
+Cityblock Health|BIO,PSY
+Included Health|BIO
+Ro|BIO
+Hims and Hers|BIO,BUS
+Noom|BIO,PSY
+Headspace|PSY,BIO
+Calm|PSY,BIO
+Talkspace|PSY
+BetterHelp|PSY
+Lyra Health|PSY
+Spring Health|PSY
+Brightline|PSY
+Cerebral|PSY
+Two Chairs|PSY
+Alma|PSY
+Grow Therapy|PSY
+SonderMind|PSY
+Modern Health|PSY
+Ginger|PSY
+Omada Health|BIO,PSY
+Virta Health|BIO
+Hinge Health|BIO
+Sword Health|BIO
+Maven Clinic|BIO
+Carrot Fertility|BIO
+Kindbody|BIO
+Devoted Health|BIO,BUS
+Alignment Healthcare|BIO,BUS
+Collective Health|BIO,BUS
+Zocdoc|BIO,CS
+Doximity|BIO,CS
+Komodo Health|BIO,CS
+Veeva|BIO,CS
+Medidata|BIO,CS
+Epic Systems|BIO,CS
+Athenahealth|BIO,CS
+Cedar|BIO,CS
+Commure|BIO,CS
+Nomi Health|BIO
+Truepill|BIO
+Capsule|BIO
+Alto Pharmacy|BIO
+GoodRx|BIO,BUS
+PillPack|BIO
+Medtronic|BIO,ENG
+Intuitive Surgical|BIO,ENG
+Stryker|BIO,ENG
+Boston Scientific|BIO,ENG
+Abbott|BIO
+Edwards Lifesciences|BIO,ENG
+Dexcom|BIO,ENG
+Insulet|BIO,ENG
+Neuralink|BIO,ENG
+Synchron|BIO,ENG
+Butterfly Network|BIO,ENG
+Hyperfine|BIO,ENG
+Outset Medical|BIO,ENG
+iRhythm|BIO,ENG
+# --- Media, journalism, communications, marketing, entertainment
+The New York Times|COM
+Washington Post|COM
+Wall Street Journal|COM
+Los Angeles Times|COM
+The Atlantic|COM
+The Guardian|COM
+Reuters|COM
+Associated Press|COM
+Axios|COM,POL
+Politico|COM,POL
+Semafor|COM
+Punchbowl News|COM,POL
+The Information|COM
+Business Insider|COM
+Insider|COM
+Vox Media|COM
+BuzzFeed|COM
+Vice|COM
+Bustle Digital Group|COM
+Conde Nast|COM,ART
+Hearst|COM
+Dotdash Meredith|COM
+Penske Media|COM
+Future|COM
+The Athletic|COM
+The Ringer|COM
+Barstool Sports|COM
+Overtime|COM
+Complex|COM,ART
+Genius|COM
+Pitchfork|COM
+Rolling Stone|COM
+NPR|COM
+PBS|COM,EDU
+WNYC|COM
+KQED|COM
+CalMatters|COM,POL
+ProPublica|COM,POL
+The Marshall Project|COM,POL
+The 19th|COM,POL
+The Texas Tribune|COM,POL
+Chalkbeat|COM,EDU
+Grist|COM,SCI
+Inside Climate News|COM,SCI
+STAT News|COM,BIO
+Kaiser Family Foundation|BIO,POL
+Wired|COM
+The Verge|COM
+TechCrunch|COM
+Morning Brew|COM,BUS
+The Skimm|COM
+Puck|COM
+Spotify Studios|COM
+iHeartMedia|COM
+SiriusXM|COM
+Audacy|COM
+Wondery|COM
+Gimlet|COM
+Netflix|COM,ART
+HBO|COM,ART
+Warner Bros Discovery|COM,ART
+Paramount|COM,ART
+NBCUniversal|COM,ART
+Universal Music Group|COM,ART
+Sony Music|COM,ART
+Warner Music Group|COM,ART
+Live Nation|COM,BUS
+Ticketmaster|COM,BUS
+Eventbrite|COM,BUS
+A24|ART,COM
+Lionsgate|ART,COM
+Legendary|ART,COM
+Skydance|ART,COM
+Pixar|ART
+DreamWorks|ART
+Illumination|ART
+Laika|ART
+Industrial Light and Magic|ART,CS
+Weta FX|ART,CS
+Framestore|ART
+MPC|ART
+Edelman|COM
+Weber Shandwick|COM
+Ogilvy|COM,ART
+Wieden Kennedy|COM,ART
+Droga5|COM,ART
+BBDO|COM,ART
+Leo Burnett|COM,ART
+Publicis|COM
+WPP|COM
+Omnicom|COM
+Dentsu|COM
+Havas|COM
+VaynerMedia|COM,ART
+Mischief|COM,ART
+Huge|ART,CS
+R/GA|ART,CS
+Instrument|ART,CS
+Work and Co|ART,CS
+IDEO|ART
+frog|ART
+Pentagram|ART
+Collins|ART
+Wolff Olins|ART
+Landor|ART
+Siegel+Gale|ART
+# --- Retail, consumer, food, fashion
+Nike|BUS,ART
+Adidas|BUS,ART
+Lululemon|BUS,ART
+Patagonia|BUS,SCI
+REI|BUS
+Allbirds|BUS,ART
+Warby Parker|BUS,ART
+Glossier|BUS,ART
+Rare Beauty|BUS,ART
+Fenty Beauty|BUS,ART
+Sephora|BUS
+Ulta Beauty|BUS
+Estee Lauder|BUS,ART
+L'Oreal|BUS,ART
+Procter and Gamble|BUS,ENG
+Unilever|BUS
+PepsiCo|BUS
+Coca-Cola|BUS
+Nestle|BUS
+Mars|BUS
+Kraft Heinz|BUS
+General Mills|BUS
+Danone|BUS
+Chobani|BUS
+Oatly|BUS
+Impossible Foods|BIO,BUS
+Beyond Meat|BIO,BUS
+Sweetgreen|BUS
+Chipotle|BUS
+Starbucks|BUS
+Taco Bell|BUS
+Shake Shack|BUS
+Target|BUS
+Walmart|BUS,CS
+Costco|BUS
+Best Buy|BUS
+Home Depot|BUS
+Lowe's|BUS
+Nordstrom|BUS,ART
+Macy's|BUS
+Gap|BUS,ART
+Levi Strauss|BUS,ART
+Ralph Lauren|BUS,ART
+Tapestry|BUS,ART
+Kering|BUS,ART
+LVMH|BUS,ART
+Rent the Runway|BUS,ART
+StockX|BUS
+GOAT|BUS
+Poshmark|BUS
+ThredUp|BUS
+Faire|BUS
+Away|BUS,ART
+Brooklinen|BUS
+Casper|BUS
+Parachute|BUS
+Hydro Flask|BUS
+Liquid Death|BUS,COM
+Athletic Brewing|BUS
+Olipop|BUS
+Poppi|BUS
+# --- Government, policy, law, nonprofit, civic
+ACLU|POL
+Human Rights Watch|POL
+Amnesty International|POL
+Southern Poverty Law Center|POL
+NAACP Legal Defense Fund|POL
+Lambda Legal|POL
+Earthjustice|POL,SCI
+Natural Resources Defense Council|POL,SCI
+Environmental Defense Fund|POL,SCI
+Sierra Club|POL,SCI
+The Nature Conservancy|SCI,POL
+World Wildlife Fund|SCI,POL
+World Resources Institute|SCI,POL
+Rocky Mountain Institute|SCI,POL
+Union of Concerned Scientists|SCI,POL
+Brookings|POL
+Urban Institute|POL,PSY
+RAND|POL,PSY
+Pew Research Center|PSY,POL
+Center for American Progress|POL
+American Enterprise Institute|POL,BUS
+Cato Institute|POL
+Heritage Foundation|POL
+New America|POL
+Third Way|POL
+Niskanen Center|POL
+Bipartisan Policy Center|POL
+Council on Foreign Relations|POL
+Carnegie Endowment|POL
+Atlantic Council|POL
+CSIS|POL
+Wilson Center|POL
+Aspen Institute|POL,EDU
+Brennan Center|POL
+Common Cause|POL
+League of Women Voters|POL
+Vote.org|POL
+Rock the Vote|POL
+Democracy Works|POL,CS
+Code for America|POL,CS
+US Digital Response|POL,CS
+Nava|POL,CS
+Ad Hoc|POL,CS
+Skylight|POL,CS
+Truss|POL,CS
+Coforma|POL,ART
+Bloomberg Philanthropies|POL
+Gates Foundation|POL,BIO
+Ford Foundation|POL
+MacArthur Foundation|POL
+Rockefeller Foundation|POL
+Open Society Foundations|POL
+Wikimedia Foundation|CS,COM
+Mozilla|CS
+Electronic Frontier Foundation|POL,CS
+Internet Archive|CS
+Creative Commons|POL
+Khan Academy|EDU
+Teach For America|EDU
+City Year|EDU
+Breakthrough Collaborative|EDU
+KIPP|EDU
+Success Academy|EDU
+Uncommon Schools|EDU
+Achievement First|EDU
+IDEA Public Schools|EDU
+Summit Public Schools|EDU
+Big Picture Learning|EDU
+Year Up|EDU,BUS
+Braven|EDU
+College Possible|EDU
+QuestBridge|EDU
+OneGoal|EDU
+iMentor|EDU
+Reading Partners|EDU
+Boys and Girls Clubs|EDU
+Big Brothers Big Sisters|EDU,PSY
+Girls Who Code|EDU,CS
+Code.org|EDU,CS
+Black Girls Code|EDU,CS
+Kode With Klossy|EDU,CS
+CodePath|EDU,CS
+Generation USA|EDU
+Per Scholas|EDU,CS
+Kiva|BUS,POL
+GiveDirectly|POL
+charity water|POL
+Partners In Health|BIO,POL
+Doctors Without Borders|BIO
+International Rescue Committee|POL
+Mercy Corps|POL
+CARE|POL
+Save the Children|POL,EDU
+UNICEF USA|POL
+World Central Kitchen|POL
+Feeding America|POL
+Habitat for Humanity|POL
+United Way|POL
+Crisis Text Line|PSY
+The Trevor Project|PSY
+NAMI|PSY
+Active Minds|PSY
+Jed Foundation|PSY
+Planned Parenthood|BIO,POL
+# --- Sports
+NBA|BUS,COM
+WNBA|BUS,COM
+NFL|BUS,COM
+MLB|BUS,COM
+NHL|BUS,COM
+MLS|BUS,COM
+NWSL|BUS,COM
+Fanatics|BUS
+DraftKings|BUS,CS
+FanDuel|BUS,CS
+Underdog|BUS
+Sleeper|CS
+Whoop|BIO
+Hudl|CS
+Catapult|CS,BIO
+Golden State Warriors|BUS,COM
+Los Angeles Lakers|BUS,COM
+LA Clippers|BUS,COM
+Los Angeles Dodgers|BUS,COM
+San Diego Padres|BUS,COM
+Seattle Sounders|BUS,COM
+LAFC|BUS,COM
+Angel City FC|BUS,COM
+# --- Real estate, travel, transport, logistics
+Zillow|BUS,CS
+Redfin|BUS,CS
+Opendoor|BUS,CS
+Compass|BUS
+CBRE|BUS
+JLL|BUS
+Cushman and Wakefield|BUS
+Prologis|BUS
+Blackstone Real Estate|BUS
+Hines|BUS
+Related Companies|BUS
+Marriott|BUS
+Hilton|BUS
+Hyatt|BUS
+Expedia|BUS,CS
+Booking Holdings|BUS,CS
+Hopper|BUS,CS
+Kayak|BUS,CS
+Delta|BUS,ENG
+United Airlines|BUS,ENG
+Alaska Airlines|BUS
+JetBlue|BUS
+Southwest Airlines|BUS
+FedEx|BUS
+UPS|BUS
+Flexport|BUS
+Convoy|BUS
+project44|BUS,CS
+Samsara|BUS
+Motive|BUS,CS
+Gopuff|BUS
+Getir|BUS

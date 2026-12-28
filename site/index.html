@@ -1038,7 +1038,7 @@ function detailsHTML(l,r){
   const f=(k,v,wide)=>v?'<div class="df'+(wide?" wide":"")+'"><b>'+k+'</b><span>'+esc(v)+'</span></div>':"";
   const lt=l.letters?(typeof l.letters==="number"?l.letters+(l.letters===1?" recommendation letter":" recommendation letters"):"Recommendation letters needed"):"";
   return'<div class="dpanel">'
-   +(l.note?'<p class="dabout"><b>About the role</b>'+esc(l.note)+'</p>':'')
+   +(l.note?'<p class="dabout"><b>About the role</b>'+esc((n=>n.charAt(0).toUpperCase()+n.slice(1))(String(l.note).replace(/^[\s,;:\-\u2013\u2014]+/,"")))+'</p>':'')
    +'<div class="dgrid">'
    +f("Who can apply",who)
    +f("Where",l.loc||"See the posting")

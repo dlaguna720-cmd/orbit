@@ -310,7 +310,8 @@ def summary_from_text(text, limit=280):
         sents = re.split(r"(?<=[.!?])\s+", t)
         hits = [x for x in sents if re.search(r"\bintern", x, re.I) and len(x) > 40]
         body = " ".join(hits[:2]) if hits else " ".join(sents[:2])
-    body = body.strip(" -•:")
+    body = body.strip(" -•:,;–—")
+    body = body[:1].upper() + body[1:]
     if len(body) <= limit:
         return body
     cut = body[:limit]

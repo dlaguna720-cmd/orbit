@@ -547,6 +547,7 @@ companies:
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Wealthfront
   ats: lever
   token: wealthfront
@@ -554,6 +555,7 @@ companies:
   - BUS
   - CS
   checked: true
+  name_checked: true
 - name: Veeva Systems
   ats: lever
   token: veeva
@@ -561,24 +563,28 @@ companies:
   - BIO
   - CS
   checked: true
+  name_checked: true
 - name: Outreach
   ats: lever
   token: outreach
   groups:
   - BUS
   checked: true
+  name_checked: true
 - name: Ro
   ats: lever
   token: ro
   groups:
   - BIO
   checked: true
+  name_checked: true
 - name: Binance
   ats: lever
   token: binance
   groups:
   - BUS
   checked: true
+  name_checked: true
 - name: Emerson Collective
   ats: lever
   token: emersoncollective
@@ -626,26 +632,13 @@ companies:
   - CS
   checked: true
   name_checked: true
-- name: Shield AI
-  ats: lever
-  token: shieldai
-  groups:
-  - ENG
-  - CS
-  checked: true
-- name: WHOOP
-  ats: lever
-  token: whoop
-  groups:
-  - BIO
-  - CS
-  checked: true
 - name: OpenAI
   ats: ashby
   token: openai
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Ramp
   ats: ashby
   token: ramp
@@ -653,67 +646,63 @@ companies:
   - BUS
   - CS
   checked: true
+  name_checked: true
 - name: Notion
   ats: ashby
   token: notion
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Linear
   ats: ashby
   token: linear
   groups:
   - CS
   checked: true
-- name: Vercel
-  ats: ashby
-  token: vercel
-  groups:
-  - CS
-  checked: true
+  name_checked: true
 - name: Replit
   ats: ashby
   token: replit
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Supabase
   ats: ashby
   token: supabase
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: PostHog
   ats: ashby
   token: posthog
   groups:
   - CS
   checked: true
-- name: Mercury
-  ats: ashby
-  token: mercury
-  groups:
-  - BUS
-  - CS
-  checked: true
+  name_checked: true
 - name: Zapier
   ats: ashby
   token: zapier
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Hex
   ats: ashby
   token: hex
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Modal
   ats: ashby
   token: modal
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: ElevenLabs
   ats: ashby
   token: elevenlabs
@@ -721,18 +710,21 @@ companies:
   - CS
   - COM
   checked: true
+  name_checked: true
 - name: Perplexity
   ats: ashby
   token: perplexity
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Quora
   ats: ashby
   token: quora
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Harvey
   ats: ashby
   token: harvey
@@ -740,18 +732,21 @@ companies:
   - POL
   - CS
   checked: true
+  name_checked: true
 - name: Sierra
   ats: ashby
   token: sierra
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Decagon
   ats: ashby
   token: decagon
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Visa
   ats: smartrecruiters
   token: Visa
@@ -811,12 +806,14 @@ companies:
   - ENG
   - CS
   checked: true
+  name_checked: true
 - name: Hermeus
   ats: lever
   token: hermeus
   groups:
   - ENG
   checked: true
+  name_checked: true
 - name: Neuralink
   ats: greenhouse
   token: neuralink
@@ -849,6 +846,7 @@ companies:
   groups:
   - ENG
   checked: true
+  name_checked: true
 - name: William Blair
   ats: greenhouse
   token: williamblair
@@ -874,6 +872,7 @@ companies:
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Verkada
   ats: greenhouse
   token: verkada
@@ -901,6 +900,7 @@ companies:
   groups:
   - ENG
   checked: true
+  name_checked: true
 - name: Ogilvy
   ats: greenhouse
   token: ogilvy
@@ -920,6 +920,7 @@ companies:
   groups:
   - POL
   checked: true
+  name_checked: true
 - name: Northwestern Mutual
   ats: smartrecruiters
   token: NorthwesternMutual
@@ -979,6 +980,7 @@ companies:
   - ENG
   - CS
   checked: true
+  name_checked: true
 - name: Man Group
   ats: greenhouse
   token: mangroup
@@ -991,6 +993,7 @@ companies:
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Geneva Trading
   ats: greenhouse
   token: genevatrading
@@ -1017,6 +1020,7 @@ companies:
   - POL
   - SCI
   checked: true
+  name_checked: true
 - name: Flow Traders
   ats: greenhouse
   token: flowtraders
@@ -1035,6 +1039,7 @@ companies:
   groups:
   - BUS
   checked: true
+  name_checked: true
 - name: Payoneer
   ats: greenhouse
   token: payoneer
@@ -1054,6 +1059,7 @@ companies:
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Handshake
   ats: ashby
   token: handshake
@@ -1061,6 +1067,7 @@ companies:
   - EDU
   - CS
   checked: true
+  name_checked: true
 - name: Abridge
   ats: ashby
   token: abridge
@@ -1068,12 +1075,14 @@ companies:
   - CS
   - BIO
   checked: true
+  name_checked: true
 - name: Machina Labs
   ats: ashby
   token: machina-labs
   groups:
   - ENG
   checked: true
+  name_checked: true
 - name: Wing
   ats: greenhouse
   token: wing
@@ -1093,6 +1102,7 @@ companies:
   - ENG
   - SCI
   checked: true
+  name_checked: true
 - name: Oklo
   ats: greenhouse
   token: oklo
@@ -1107,18 +1117,14 @@ companies:
   - BIO
   - CS
   checked: true
+  name_checked: true
 - name: Belvedere Trading
   ats: lever
   token: belvederetrading
   groups:
   - BUS
   checked: true
-- name: Valkyrie Trading
-  ats: lever
-  token: valkyrietrading
-  groups:
-  - BUS
-  checked: true
+  name_checked: true
 - name: Stifel
   ats: smartrecruiters
   token: Stifel
@@ -1137,6 +1143,7 @@ companies:
   groups:
   - BUS
   checked: true
+  name_checked: true
 - name: Bessemer Venture Partners
   ats: greenhouse
   token: bessemerventurepartners
@@ -1150,6 +1157,7 @@ companies:
   - BUS
   - CS
   checked: true
+  name_checked: true
 - name: Nasdaq
   ats: greenhouse
   token: nasdaq
@@ -1164,6 +1172,7 @@ companies:
   - BUS
   - CS
   checked: true
+  name_checked: true
 - name: Clover Health
   ats: greenhouse
   token: cloverhealth
@@ -1177,6 +1186,7 @@ companies:
   groups:
   - BUS
   checked: true
+  name_checked: true
 - name: Public
   ats: greenhouse
   token: public
@@ -1214,6 +1224,7 @@ companies:
   groups:
   - BUS
   checked: true
+  name_checked: true
 - name: Adyen
   ats: greenhouse
   token: adyen
@@ -1228,6 +1239,7 @@ companies:
   - BUS
   - CS
   checked: true
+  name_checked: true
 - name: Current
   ats: greenhouse
   token: current
@@ -1240,12 +1252,14 @@ companies:
   groups:
   - BUS
   checked: true
+  name_checked: true
 - name: AngelList
   ats: lever
   token: angellist
   groups:
   - BUS
   checked: true
+  name_checked: true
 - name: Ripple
   ats: greenhouse
   token: ripple
@@ -1260,6 +1274,7 @@ companies:
   - BUS
   - CS
   checked: true
+  name_checked: true
 - name: Gemini
   ats: greenhouse
   token: gemini
@@ -1279,12 +1294,14 @@ companies:
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Alchemy
   ats: ashby
   token: alchemy
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: OpenSea
   ats: ashby
   token: opensea
@@ -1292,12 +1309,14 @@ companies:
   - CS
   - ART
   checked: true
+  name_checked: true
 - name: Paxos
   ats: ashby
   token: paxos
   groups:
   - BUS
   checked: true
+  name_checked: true
 - name: Morning Consult
   ats: ashby
   token: morningconsult
@@ -1305,6 +1324,7 @@ companies:
   - PSY
   - POL
   checked: true
+  name_checked: true
 - name: Canva
   ats: smartrecruiters
   token: Canva
@@ -1325,6 +1345,7 @@ companies:
   - CS
   - ART
   checked: true
+  name_checked: true
 - name: Wayfair
   ats: smartrecruiters
   token: Wayfair
@@ -1339,12 +1360,14 @@ companies:
   - EDU
   - CS
   checked: true
+  name_checked: true
 - name: Outschool
   ats: ashby
   token: outschool
   groups:
   - EDU
   checked: true
+  name_checked: true
 - name: ClassDojo
   ats: ashby
   token: classdojo
@@ -1352,12 +1375,14 @@ companies:
   - EDU
   - CS
   checked: true
+  name_checked: true
 - name: Amplify
   ats: ashby
   token: amplify
   groups:
   - EDU
   checked: true
+  name_checked: true
 - name: Instructure
   ats: ashby
   token: instructure
@@ -1365,6 +1390,7 @@ companies:
   - EDU
   - CS
   checked: true
+  name_checked: true
 - name: Guild
   ats: greenhouse
   token: guild
@@ -1390,6 +1416,7 @@ companies:
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Fastly
   ats: greenhouse
   token: fastly
@@ -1432,12 +1459,14 @@ companies:
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Amplitude
   ats: ashby
   token: amplitude
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Mixpanel
   ats: greenhouse
   token: mixpanel
@@ -1462,6 +1491,7 @@ companies:
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: PagerDuty
   ats: greenhouse
   token: pagerduty
@@ -1493,6 +1523,7 @@ companies:
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Runway
   ats: ashby
   token: runway
@@ -1500,6 +1531,7 @@ companies:
   - ART
   - CS
   checked: true
+  name_checked: true
 - name: Midjourney
   ats: ashby
   token: midjourney
@@ -1507,6 +1539,7 @@ companies:
   - ART
   - CS
   checked: true
+  name_checked: true
 - name: Stability AI
   ats: greenhouse
   token: stabilityai
@@ -1527,18 +1560,21 @@ companies:
   - CS
   - BIO
   checked: true
+  name_checked: true
 - name: Pinecone
   ats: ashby
   token: pinecone
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: LangChain
   ats: ashby
   token: langchain
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Together AI
   ats: greenhouse
   token: togetherai
@@ -1551,12 +1587,14 @@ companies:
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Lambda
   ats: ashby
   token: lambda
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: CoreWeave
   ats: greenhouse
   token: coreweave
@@ -1570,6 +1608,7 @@ companies:
   - ENG
   - CS
   checked: true
+  name_checked: true
 - name: Tenstorrent
   ats: greenhouse
   token: tenstorrent
@@ -1591,6 +1630,7 @@ companies:
   - CS
   - COM
   checked: true
+  name_checked: true
 - name: Substack
   ats: ashby
   token: substack
@@ -1598,6 +1638,7 @@ companies:
   - COM
   - CS
   checked: true
+  name_checked: true
 - name: Bungie
   ats: greenhouse
   token: bungie
@@ -1612,6 +1653,7 @@ companies:
   - CS
   - ART
   checked: true
+  name_checked: true
 - name: Spire
   ats: greenhouse
   token: spire
@@ -1662,6 +1704,7 @@ companies:
   - ENG
   - SCI
   checked: true
+  name_checked: true
 - name: Arcadia
   ats: lever
   token: arcadia
@@ -1669,6 +1712,7 @@ companies:
   - SCI
   - BUS
   checked: true
+  name_checked: true
 - name: Palmetto
   ats: greenhouse
   token: palmetto
@@ -1689,6 +1733,7 @@ companies:
   groups:
   - SCI
   checked: true
+  name_checked: true
 - name: Twelve
   ats: ashby
   token: twelve
@@ -1696,6 +1741,7 @@ companies:
   - SCI
   - ENG
   checked: true
+  name_checked: true
 - name: Turner Construction
   ats: smartrecruiters
   token: TurnerConstruction
@@ -1715,6 +1761,7 @@ companies:
   - BIO
   - CS
   checked: true
+  name_checked: true
 - name: Flatiron Health
   ats: greenhouse
   token: flatironhealth
@@ -1784,6 +1831,7 @@ companies:
   groups:
   - BIO
   checked: true
+  name_checked: true
 - name: Hims and Hers
   ats: ashby
   token: hims-and-hers
@@ -1791,6 +1839,7 @@ companies:
   - BIO
   - BUS
   checked: true
+  name_checked: true
 - name: Calm
   ats: greenhouse
   token: calm
@@ -1816,6 +1865,7 @@ companies:
   groups:
   - PSY
   checked: true
+  name_checked: true
 - name: Two Chairs
   ats: greenhouse
   token: twochairs
@@ -1828,12 +1878,14 @@ companies:
   groups:
   - PSY
   checked: true
+  name_checked: true
 - name: SonderMind
   ats: ashby
   token: sondermind
   groups:
   - PSY
   checked: true
+  name_checked: true
 - name: Modern Health
   ats: greenhouse
   token: modernhealth
@@ -1853,12 +1905,14 @@ companies:
   groups:
   - BIO
   checked: true
+  name_checked: true
 - name: Hinge Health
   ats: ashby
   token: hinge-health
   groups:
   - BIO
   checked: true
+  name_checked: true
 - name: Sword Health
   ats: greenhouse
   token: swordhealth
@@ -1919,18 +1973,21 @@ companies:
   - BIO
   - CS
   checked: true
+  name_checked: true
 - name: Nomi Health
   ats: lever
   token: nomihealth
   groups:
   - BIO
   checked: true
+  name_checked: true
 - name: Capsule
   ats: ashby
   token: capsule
   groups:
   - BIO
   checked: true
+  name_checked: true
 - name: GoodRx
   ats: ashby
   token: goodrx
@@ -1938,6 +1995,7 @@ companies:
   - BIO
   - BUS
   checked: true
+  name_checked: true
 - name: Butterfly Network
   ats: greenhouse
   token: butterflynetwork
@@ -1984,6 +2042,7 @@ companies:
   - COM
   - BUS
   checked: true
+  name_checked: true
 - name: iHeartMedia
   ats: smartrecruiters
   token: Iheartmedia
@@ -1996,6 +2055,7 @@ companies:
   groups:
   - COM
   checked: true
+  name_checked: true
 - name: Universal Music Group
   ats: smartrecruiters
   token: UniversalMusicGroup
@@ -2010,12 +2070,14 @@ companies:
   - ART
   - COM
   checked: true
+  name_checked: true
 - name: Illumination
   ats: lever
   token: illumination
   groups:
   - ART
   checked: true
+  name_checked: true
 - name: Laika
   ats: greenhouse
   token: laika
@@ -2042,6 +2104,7 @@ companies:
   - ART
   - CS
   checked: true
+  name_checked: true
 - name: IDEO
   ats: greenhouse
   token: ideo
@@ -2080,18 +2143,14 @@ companies:
   groups:
   - BUS
   checked: true
+  name_checked: true
 - name: Brooklinen
   ats: ashby
   token: brooklinen
   groups:
   - BUS
   checked: true
-- name: Brookings
-  ats: lever
-  token: brookings
-  groups:
-  - POL
-  checked: true
+  name_checked: true
 - name: Ad Hoc
   ats: ashby
   token: ad-hoc
@@ -2099,6 +2158,7 @@ companies:
   - POL
   - CS
   checked: true
+  name_checked: true
 - name: KIPP
   ats: smartrecruiters
   token: Kipp
@@ -2117,6 +2177,7 @@ companies:
   groups:
   - EDU
   checked: true
+  name_checked: true
 - name: Girls Who Code
   ats: lever
   token: girlswhocode
@@ -2124,18 +2185,21 @@ companies:
   - EDU
   - CS
   checked: true
+  name_checked: true
 - name: charity water
   ats: lever
   token: charitywater
   groups:
   - POL
   checked: true
+  name_checked: true
 - name: Sleeper
   ats: ashby
   token: sleeper
   groups:
   - CS
   checked: true
+  name_checked: true
 - name: Hopper
   ats: ashby
   token: hopper
@@ -2143,6 +2207,7 @@ companies:
   - BUS
   - CS
   checked: true
+  name_checked: true
 - name: Kayak
   ats: ashby
   token: kayak
@@ -2150,9 +2215,463 @@ companies:
   - BUS
   - CS
   checked: true
+  name_checked: true
 - name: Gopuff
   ats: lever
   token: gopuff
   groups:
   - BUS
   checked: true
+  name_checked: true
+- name: Southern Poverty Law Center
+  ats: greenhouse
+  token: southernpovertylawcenter
+  groups:
+  - POL
+  checked: true
+- name: Eight Sleep
+  ats: ashby
+  token: eightsleep
+  groups:
+  - BIO
+  - ENG
+  checked: true
+  name_checked: true
+- name: Human Rights Watch
+  ats: greenhouse
+  token: humanrightswatch
+  groups:
+  - POL
+  checked: true
+- name: LA Clippers
+  ats: greenhouse
+  token: laclippers
+  groups:
+  - BUS
+  - COM
+  checked: true
+- name: FanDuel
+  ats: greenhouse
+  token: fanduel
+  groups:
+  - BUS
+  - CS
+  checked: true
+- name: IXL Learning
+  ats: greenhouse
+  token: ixllearning
+  groups:
+  - EDU
+  checked: true
+- name: Babbel
+  ats: ashby
+  token: babbel
+  groups:
+  - EDU
+  - COM
+  checked: true
+  name_checked: true
+- name: DataCamp
+  ats: greenhouse
+  token: datacamp
+  groups:
+  - EDU
+  - CS
+  checked: true
+- name: Springboard
+  ats: greenhouse
+  token: springboard
+  groups:
+  - EDU
+  checked: true
+- name: General Assembly
+  ats: greenhouse
+  token: generalassembly
+  groups:
+  - EDU
+  checked: true
+- name: Charlie Health
+  ats: greenhouse
+  token: charliehealth
+  groups:
+  - PSY
+  checked: true
+- name: Mercury
+  ats: greenhouse
+  token: mercury
+  groups:
+  - BUS
+  checked: true
+- name: Vercel
+  ats: greenhouse
+  token: vercel
+  groups:
+  - CS
+  checked: true
+- name: Whoop
+  ats: ashby
+  token: whoop
+  groups:
+  - BIO
+  - CS
+  checked: true
+  name_checked: true
+- name: StockX
+  ats: greenhouse
+  token: stockx
+  groups:
+  - BUS
+  checked: true
+- name: Liquid Death
+  ats: greenhouse
+  token: liquiddeath
+  groups:
+  - BUS
+  - COM
+  checked: true
+- name: Olipop
+  ats: greenhouse
+  token: olipop
+  groups:
+  - BUS
+  checked: true
+- name: ACLU
+  ats: greenhouse
+  token: aclu
+  groups:
+  - POL
+  checked: true
+- name: Mozilla
+  ats: greenhouse
+  token: mozilla
+  groups:
+  - CS
+  checked: true
+- name: Achievement First
+  ats: greenhouse
+  token: achievementfirst
+  groups:
+  - EDU
+  checked: true
+- name: CodePath
+  ats: greenhouse
+  token: codepath
+  groups:
+  - EDU
+  - CS
+  checked: true
+- name: GiveDirectly
+  ats: greenhouse
+  token: givedirectly
+  groups:
+  - POL
+  checked: true
+- name: Underdog
+  ats: greenhouse
+  token: underdog
+  groups:
+  - BUS
+  checked: true
+- name: project44
+  ats: greenhouse
+  token: project44
+  groups:
+  - BUS
+  - CS
+  checked: true
+- name: Motive
+  ats: greenhouse
+  token: motive
+  groups:
+  - BUS
+  - CS
+  checked: true
+- name: Clever
+  ats: greenhouse
+  token: clever
+  groups:
+  - EDU
+  - CS
+  checked: true
+- name: Seesaw
+  ats: greenhouse
+  token: seesaw
+  groups:
+  - EDU
+  checked: true
+- name: Edmentum
+  ats: greenhouse
+  token: edmentum
+  groups:
+  - EDU
+  checked: true
+- name: Great Minds
+  ats: greenhouse
+  token: greatminds
+  groups:
+  - EDU
+  checked: true
+- name: NWEA
+  ats: smartrecruiters
+  token: Nwea
+  groups:
+  - EDU
+  - PSY
+  checked: true
+- name: Edpuzzle
+  ats: lever
+  token: edpuzzle
+  groups:
+  - EDU
+  checked: true
+  name_checked: true
+- name: BrainPOP
+  ats: greenhouse
+  token: brainpop
+  groups:
+  - EDU
+  checked: true
+- name: Kiddom
+  ats: ashby
+  token: kiddom
+  groups:
+  - EDU
+  checked: true
+  name_checked: true
+- name: GoGuardian
+  ats: greenhouse
+  token: goguardian
+  groups:
+  - EDU
+  - CS
+  checked: true
+- name: Magic School
+  ats: ashby
+  token: magicschool
+  groups:
+  - EDU
+  - CS
+  checked: true
+  name_checked: true
+- name: Speak
+  ats: ashby
+  token: speak
+  groups:
+  - EDU
+  - CS
+  checked: true
+  name_checked: true
+- name: Multiverse
+  ats: ashby
+  token: multiverse
+  groups:
+  - EDU
+  - BUS
+  checked: true
+  name_checked: true
+- name: Minerva
+  ats: ashby
+  token: minerva
+  groups:
+  - EDU
+  checked: true
+  name_checked: true
+- name: DonorsChoose
+  ats: greenhouse
+  token: donorschoose
+  groups:
+  - EDU
+  checked: true
+- name: Code Nation
+  ats: smartrecruiters
+  token: CodeNation
+  groups:
+  - EDU
+  - CS
+  checked: true
+- name: Teach For All
+  ats: greenhouse
+  token: teachforall
+  groups:
+  - EDU
+  checked: true
+- name: Culture Amp
+  ats: greenhouse
+  token: cultureamp
+  groups:
+  - PSY
+  - CS
+  checked: true
+- name: 15Five
+  ats: lever
+  token: 15five
+  groups:
+  - PSY
+  checked: true
+  name_checked: true
+- name: BetterUp
+  ats: ashby
+  token: betterup
+  groups:
+  - PSY
+  checked: true
+  name_checked: true
+- name: Headway
+  ats: ashby
+  token: headway
+  groups:
+  - PSY
+  checked: true
+  name_checked: true
+- name: Ellipsis Health
+  ats: ashby
+  token: ellipsis-health
+  groups:
+  - PSY
+  - CS
+  checked: true
+  name_checked: true
+- name: Big Health
+  ats: lever
+  token: bighealth
+  groups:
+  - PSY
+  checked: true
+  name_checked: true
+- name: SurveyMonkey
+  ats: ashby
+  token: surveymonkey
+  groups:
+  - PSY
+  - CS
+  checked: true
+  name_checked: true
+- name: Dscout
+  ats: greenhouse
+  token: dscout
+  groups:
+  - PSY
+  - ART
+  checked: true
+- name: Dovetail
+  ats: ashby
+  token: dovetail
+  groups:
+  - PSY
+  - ART
+  checked: true
+  name_checked: true
+- name: American Institutes for Research
+  ats: greenhouse
+  token: americaninstitutesforresearch
+  groups:
+  - PSY
+  - EDU
+  checked: true
+- name: Inceptive
+  ats: greenhouse
+  token: inceptive
+  groups:
+  - BIO
+  - CS
+  checked: true
+- name: Generate Biomedicines
+  ats: greenhouse
+  token: generatebiomedicines
+  groups:
+  - BIO
+  checked: true
+- name: Isomorphic Labs
+  ats: greenhouse
+  token: isomorphiclabs
+  groups:
+  - BIO
+  - CS
+  checked: true
+- name: Xaira Therapeutics
+  ats: greenhouse
+  token: xairatherapeutics
+  groups:
+  - BIO
+  checked: true
+- name: Eikon Therapeutics
+  ats: greenhouse
+  token: eikontherapeutics
+  groups:
+  - BIO
+  checked: true
+- name: Dyno Therapeutics
+  ats: greenhouse
+  token: dynotherapeutics
+  groups:
+  - BIO
+  checked: true
+- name: Asimov
+  ats: ashby
+  token: asimov
+  groups:
+  - BIO
+  checked: true
+  name_checked: true
+- name: Synthego
+  ats: lever
+  token: synthego
+  groups:
+  - BIO
+  checked: true
+  name_checked: true
+- name: Beam Therapeutics
+  ats: greenhouse
+  token: beamtherapeutics
+  groups:
+  - BIO
+  checked: true
+- name: Prime Medicine
+  ats: greenhouse
+  token: primemedicine
+  groups:
+  - BIO
+  checked: true
+- name: Function Health
+  ats: ashby
+  token: function-health
+  groups:
+  - BIO
+  checked: true
+  name_checked: true
+- name: Superpower
+  ats: ashby
+  token: superpower
+  groups:
+  - BIO
+  checked: true
+  name_checked: true
+- name: Everlywell
+  ats: lever
+  token: everlywell
+  groups:
+  - BIO
+  checked: true
+  name_checked: true
+- name: Pomelo Care
+  ats: ashby
+  token: pomelo-care
+  groups:
+  - BIO
+  checked: true
+  name_checked: true
+- name: Canvas Medical
+  ats: lever
+  token: canvasmedical
+  groups:
+  - BIO
+  - CS
+  checked: true
+  name_checked: true
+- name: Foodsmart
+  ats: lever
+  token: foodsmart
+  groups:
+  - BIO
+  checked: true
+  name_checked: true

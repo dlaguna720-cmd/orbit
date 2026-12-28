@@ -22,6 +22,7 @@
     if (r.covered && r.covered.length) o.covered = r.covered;
     if (r.schools && r.schools.length) o.schools = r.schools;
     if (r.first_seen) o.added = String(r.first_seen).slice(0, 10);
+    if (r.source && r.source !== "curated") o.auto = 1;
     return o;
   }
   async function fetchListings() {

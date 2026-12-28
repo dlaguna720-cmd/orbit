@@ -191,3 +191,15 @@ def test_weekly_picks():
     ]
     got = [l["id"] for l in reminders.weekly_picks(st, fresh, date(2026, 12, 28))]
     assert got == ["c", "f"]
+
+
+def test_summary_from_text():
+    from classify import summary_from_text
+    t = ("About Acme: We build rockets for everyone and have offices worldwide. "
+         "What you'll do: Help the finance team build forecasts for new launches. Present your findings to leaders at the end of summer. "
+         "Qualifications: currently enrolled.")
+    s = summary_from_text(t)
+    assert s.startswith("Help the finance team") and len(s) <= 280
+    assert summary_from_text("") == ""
+    long = "Intern will " + "do many things " * 40
+    assert len(summary_from_text(long)) <= 281

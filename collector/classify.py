@@ -292,6 +292,32 @@ BIG_CITIES = ["New York", "Chicago", "Los Angeles", "San Francisco", "Boston", "
               "Houston", "San Diego", "San Jose", "Palo Alto", "Mountain View", "Menlo Park", "Brooklyn"]
 
 
+
+_ROLE_MARK = re.compile(r"(what you['’]?ll do|what you will do|about the (?:role|internship|position|opportunity|program)|"
+                        r"in this (?:role|internship)|the role|role overview|position summary|job summary|overview of the role|"
+                        r"responsibilities|as an? [a-z ,&/-]{0,60}intern(?:ship)?,? you)\s*[:\-–—]?\s*", re.I)
+
+
+def summary_from_text(text, limit=280):
+    """A short plain description of the role, taken from the posting's own words."""
+    t = re.sub(r"\s+", " ", text or "").strip()
+    if not t:
+        return ""
+    m = _ROLE_MARK.search(t)
+    if m and m.end() < len(t) - 40:
+        body = t[m.end():] if not m.group(0).lower().startswith("as a") else t[m.start():]
+    else:
+        sents = re.split(r"(?<=[.!?])\s+", t)
+        hits = [x for x in sents if re.search(r"\bintern", x, re.I) and len(x) > 40]
+        body = " ".join(hits[:2]) if hits else " ".join(sents[:2])
+    body = body.strip(" -•:")
+    if len(body) <= limit:
+        return body
+    cut = body[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    return cut[:end + 1] if end > 120 else cut.rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def build(*, id, source, company, title, link, location, text, dept="", country="", pay_hint="",
           deadline="", org="company", employer_note=""):
     """Common shape for every collected posting (database row)."""
@@ -304,7 +330,7 @@ def build(*, id, source, company, title, link, location, text, dept="", country=
                grp=group, also=also, tags=tags_for(title, dept, group), yrs=years_for(title + "\n" + text),
                pay=pay or "Not listed", loc=location or "", due=due or None, link=link, org=org,
                city=any(c.lower() in (location or "").lower() for c in BIG_CITIES),
-               hp=hourly >= 26, cit=citizenship(text) or None, gpa=gpa(text), note=employer_note or None,
+               hp=hourly >= 26, cit=citizenship(text) or None, gpa=gpa(text), note=employer_note or summary_from_text(text) or None,
                decide=decision_from_text(text) or None)
     if due and due < TODAY.isoformat():
         row["status"] = "Closed"

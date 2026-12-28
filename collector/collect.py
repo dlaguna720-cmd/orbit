@@ -172,8 +172,8 @@ class Supa:
 
     def close_stale(self, days=7):
         from datetime import timedelta
-        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
-        r = requests.patch(f"{self.base}/listings?last_seen=lt.{cutoff}&status=neq.Closed&source=neq.curated",
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        r = requests.patch(f"{self.base}/listings", params={"last_seen": f"lt.{cutoff}", "status": "neq.Closed", "source": "neq.curated"},
                            json={"status": "Closed", "closed_reason": f"not seen on its board for {days} days"},
                            headers={**self.h, "Prefer": "return=representation"}, timeout=60)
         r.raise_for_status()

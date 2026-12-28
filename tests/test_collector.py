@@ -161,3 +161,17 @@ def test_lever_name_check(monkeypatch):
     monkeypatch.setattr(discover, "get", lambda url, **k: [{"text": "Intern", "descriptionPlain": "Runway Financial builds tools"}])
     assert discover.try_lever("Runway Financial", "runway") == ["Intern"]
     assert discover.try_lever("Gimlet", "gimlet") is None
+
+
+def test_close_stale_encodes_time(monkeypatch):
+    seen = {}
+    class R:
+        status_code = 200
+        def raise_for_status(self): pass
+        def json(self): return []
+    def fake_patch(url, params=None, **k):
+        seen["url"], seen["params"] = url, params
+        return R()
+    monkeypatch.setattr(collect.requests, "patch", fake_patch)
+    collect.Supa("https://x.supabase.co", "sb_secret_t").close_stale(7)
+    assert "+" not in seen["params"]["last_seen"] and seen["params"]["last_seen"].endswith("Z")

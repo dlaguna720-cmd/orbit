@@ -74,9 +74,32 @@ def build_items(state, listings, today):
     return items
 
 
+def weekly_picks(state, fresh, today, limit=10):
+    """New listings from the last 7 days that fit the student's major and year."""
+    prof = (state or {}).get("profile") or {}
+    major, year = prof.get("major"), int(prof.get("year") or 0)
+    mine = (state or {}).get("mine") or {}
+    out = []
+    for l in fresh:
+        if l["id"] in mine:
+            continue
+        also = l.get("also") or []
+        if not (l.get("grp") == major or major in also or "ANY" in also):
+            continue
+        yrs = l.get("yrs") or "????"
+        if 1 <= year <= 4 and yrs[year - 1] not in "Y?":
+            continue
+        if l.get("due") and l["due"] < today.isoformat():
+            continue
+        out.append(l)
+    out.sort(key=lambda l: (l.get("due") or "9999", l["co"]))
+    return out[:limit]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--weekly", action="store_true", help="send the Monday new-matches email today")
     a = ap.parse_args()
     url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_KEY")
     if not (url and key):
@@ -88,6 +111,10 @@ def main():
     states = db.get("user_state", select="user_id,state", reminders="eq.true")
     if not states:
         print("No students with reminders on.")
+    weekly_users = []
+    if today.weekday() == 0 or a.weekly:
+        weekly_users = [w for w in db.get("user_state", select="user_id,state") if (w.get("state") or {}).get("weekly")]
+    if not states and not weekly_users:
         return
     ids = sorted({lid for s in states for lid in (s["state"].get("mine") or {}) if not lid.startswith("c")})
     listings = {}
@@ -125,9 +152,38 @@ def main():
             smtp.send_message(msg)
             db.mark_sent([{"user_id": uid, "listing_id": it["id"], "kind": it["kind"]} for it in items])
         n_mail += 1
+    n_week = 0
+    if weekly_users:
+        since = (today - timedelta(days=7)).isoformat()
+        fresh = db.get("listings", select="id,co,role,grp,also,yrs,due,link,pay", status="neq.Closed", first_seen=f"gte.{since}")
+        for w in weekly_users:
+            uid, to = w["user_id"], emails.get(w["user_id"])
+            key = f"weekly-{today.isoformat()}"
+            if not to or (uid, key, "weekly") in sent:
+                continue
+            picks = weekly_picks(w["state"], fresh, today)
+            if not picks:
+                continue
+            lines = [f"{len(picks)} new internship{'s' if len(picks) > 1 else ''} this week that fit your major:", ""]
+            for l in picks:
+                lines.append(f"- {l['co']}: {l['role']}" + (f" (due {l['due']})" if l.get("due") else ""))
+                if l.get("link"):
+                    lines.append("  " + l["link"])
+            lines += ["", (f"See them all in Orbit: {site}" if site else None), "", "You get this because the Monday email is on in your Orbit account. To stop it, sign in to Orbit and uncheck it."]
+            msg = EmailMessage()
+            msg["Subject"] = f"Orbit: {len(picks)} new internship{'s' if len(picks) > 1 else ''} for you this week"
+            msg["From"] = f"Orbit <{os.environ.get('SMTP_USER', 'orbit@example.com')}>"
+            msg["To"] = to
+            msg.set_content("\n".join(x for x in lines if x is not None))
+            if a.dry_run:
+                print("----", to, "\n" + msg.get_content())
+            else:
+                smtp.send_message(msg)
+                db.mark_sent([{"user_id": uid, "listing_id": key, "kind": "weekly"}])
+            n_week += 1
     if smtp:
         smtp.quit()
-    print(f"{'Would send' if a.dry_run else 'Sent'} {n_mail} reminder email(s).")
+    print(f"{'Would send' if a.dry_run else 'Sent'} {n_mail} reminder email(s) and {n_week} weekly email(s).")
 
 
 if __name__ == "__main__":

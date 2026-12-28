@@ -8,7 +8,7 @@
   const CFG = window.ORBIT_CONFIG || {};
   const hasDb = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase);
   const sb = hasDb ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
-  const SYNC_KEYS = ["profile", "prefs", "avoid", "filters", "mine", "notes", "custom", "apps", "decal", "cal", "about", "example", "reports"];
+  const SYNC_KEYS = ["profile", "prefs", "avoid", "filters", "mine", "notes", "custom", "apps", "decal", "cal", "about", "example", "reports", "ready", "dark", "weekly"];
   let user = null, syncTimer = null, loadedRemote = false;
 
   /* ---------- 1. Listings ---------- */
@@ -21,6 +21,7 @@
     if (r.letters) o.letters = /^\d+$/.test(r.letters) ? +r.letters : true;
     if (r.covered && r.covered.length) o.covered = r.covered;
     if (r.schools && r.schools.length) o.schools = r.schools;
+    if (r.first_seen) o.added = String(r.first_seen).slice(0, 10);
     return o;
   }
   async function fetchListings() {
@@ -39,6 +40,8 @@
     return { rows: await r.json(), newest: r.headers.get("last-modified") || "" };
   }
   async function loadListings() {
+    const sheet = document.querySelector(".sheet");
+    if (sheet) sheet.classList.add("loading");
     try {
       const { rows, newest } = await fetchListings();
       if (!rows.length) return;
@@ -52,6 +55,7 @@
         ". Listings come from employers' own job boards and official program pages. Deadlines, pay and eligibility can change, so confirm on the official page before you apply." +
         (sb ? " If you sign in, Orbit keeps your email and your list so it can sync them and send the reminders you turn on. Usage counts are anonymous: major, year and interests only." : "");
     } catch (e) { console.warn("Orbit: kept built-in listings", e); }
+    finally { if (sheet) sheet.classList.remove("loading"); }
   }
 
   /* ---------- 2. Account bar ---------- */
@@ -63,7 +67,7 @@
     '<button class="btn primary" type="submit">Email me a sign-in link</button>' +
     '<span class="acct-err" id="acctErr" aria-live="polite"></span>' +
     '<p class="acct-note">No password. Your list, Applied tab and reminders follow you to any device.</p></form>' +
-    '<div id="acctIn" hidden><p id="acctWho"></p><label class="acct-chk"><input type="checkbox" id="acctRem"> Email me 2 days before deadlines and on decision dates</label>' +
+    '<div id="acctIn" hidden><p id="acctWho"></p><label class="acct-chk"><input type="checkbox" id="acctRem"> Email me 2 days before deadlines and on decision dates</label><label class="acct-chk"><input type="checkbox" id="acctWeekly"> Every Monday, email me new internships that fit my major</label>' +
     '<button type="button" class="btn" id="acctOut">Sign out</button></div></div>';
   const header = document.querySelector("header.top");
   if (header && hasDb) header.appendChild(bar);
@@ -75,6 +79,7 @@
     $("acctForm").hidden = !!user;
     $("acctIn").hidden = !user;
     if (user) $("acctWho").textContent = "Signed in as " + user.email;
+    if (user) $("acctWeekly").checked = !!state.weekly;
   }
   if (hasDb) {
     $("acctBtn").addEventListener("click", () => { const p = $("acctPop"); p.hidden = !p.hidden; if (!p.hidden && !user) $("acctEmail").focus(); });
@@ -88,6 +93,7 @@
       $("acctErr").textContent = error ? "Couldn't send the link: " + error.message : "Check your email for the sign-in link.";
     });
     $("acctOut").addEventListener("click", async () => { await sb.auth.signOut(); });
+    $("acctWeekly").addEventListener("change", e => { state.weekly = e.target.checked; save(); });
     $("acctRem").addEventListener("change", async e => {
       if (user) await sb.from("user_state").upsert({ user_id: user.id, reminders: e.target.checked, updated_at: new Date().toISOString() });
     });
@@ -102,8 +108,9 @@
     SYNC_KEYS.forEach(k => {
       const r = remote[k], l = local[k];
       if (r === undefined) return;
-      if (["mine", "notes", "apps", "decal", "cal", "reports"].includes(k)) state[k] = Object.assign({}, r, l);
+      if (["mine", "notes", "apps", "decal", "cal", "reports", "ready"].includes(k)) state[k] = Object.assign({}, r, l);
       else if (k === "custom") { const ids = new Set((l || []).map(c => c.id)); state[k] = (l || []).concat((r || []).filter(c => !ids.has(c.id))); }
+      else if (k === "weekly" || k === "dark") { if (l === undefined) state[k] = r; }
       else if (useRemoteProfile) state[k] = r;
     });
   }
@@ -112,7 +119,7 @@
     if (data) { merge(data.state); $("acctRem").checked = data.reminders !== false; }
     else $("acctRem").checked = true;
     loadedRemote = true;
-    _save(); render(); pushState();
+    _save(); render(); $("acctWeekly").checked = !!state.weekly; pushState();
   }
   async function pushState() {
     if (!user || !loadedRemote) return;

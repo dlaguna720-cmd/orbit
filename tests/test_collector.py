@@ -175,3 +175,19 @@ def test_close_stale_encodes_time(monkeypatch):
     monkeypatch.setattr(collect.requests, "patch", fake_patch)
     collect.Supa("https://x.supabase.co", "sb_secret_t").close_stale(7)
     assert "+" not in seen["params"]["last_seen"] and seen["params"]["last_seen"].endswith("Z")
+
+
+def test_weekly_picks():
+    from datetime import date
+    import reminders
+    st = {"profile": {"major": "PSY", "year": "2"}, "mine": {"a": "saved"}}
+    fresh = [
+        {"id": "a", "co": "A", "role": "r", "grp": "PSY", "also": [], "yrs": "YYYY", "due": ""},
+        {"id": "b", "co": "B", "role": "r", "grp": "PSY", "also": [], "yrs": "Y-YY", "due": ""},
+        {"id": "c", "co": "C", "role": "r", "grp": "CS", "also": ["PSY"], "yrs": "?YYY", "due": "2027-02-01"},
+        {"id": "d", "co": "D", "role": "r", "grp": "BUS", "also": [], "yrs": "YYYY", "due": ""},
+        {"id": "e", "co": "E", "role": "r", "grp": "PSY", "also": [], "yrs": "YYYY", "due": "2026-01-01"},
+        {"id": "f", "co": "F", "role": "r", "grp": "ART", "also": ["ANY"], "yrs": "YYYY", "due": ""},
+    ]
+    got = [l["id"] for l in reminders.weekly_picks(st, fresh, date(2026, 12, 28))]
+    assert got == ["c", "f"]

@@ -114,6 +114,8 @@ def to_site(r):
         o["schools"] = r["schools"]
     if r.get("source") and r["source"] != "curated":
         o["auto"] = 1
+    if r.get("first_seen"):
+        o["added"] = str(r["first_seen"])[:10]
     return o
 
 

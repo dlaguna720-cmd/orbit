@@ -971,3 +971,152 @@ Samsara|BUS
 Motive|BUS,CS
 Gopuff|BUS
 Getir|BUS
+# --- More education (added Dec 28)
+Clever|EDU,CS
+Nearpod|EDU
+Seesaw|EDU
+Pear Deck|EDU
+Edmentum|EDU
+Curriculum Associates|EDU
+Great Minds|EDU
+Zearn|EDU
+Imagine Learning|EDU
+McGraw Hill|EDU,BUS
+Pearson|EDU,BUS
+Houghton Mifflin Harcourt|EDU
+Scholastic|EDU,COM
+College Board|EDU
+Common App|EDU
+Kaplan|EDU
+Princeton Review|EDU
+Varsity Tutors|EDU
+Wyzant|EDU
+Paper|EDU
+Schoolhouse|EDU
+Synthesis|EDU
+Prenda|EDU
+NWEA|EDU,PSY
+Renaissance Learning|EDU
+Lexia|EDU
+IXL Learning|EDU
+Edpuzzle|EDU
+BrainPOP|EDU
+Discovery Education|EDU
+Kiddom|EDU
+Panorama Education|EDU,PSY
+GoGuardian|EDU,CS
+Remind|EDU
+ParentSquare|EDU
+Ellevation|EDU
+Magic School|EDU,CS
+Khanmigo|EDU
+Speak|EDU,CS
+Babbel|EDU,COM
+Busuu|EDU
+Codecademy|EDU,CS
+DataCamp|EDU,CS
+Multiverse|EDU,BUS
+Springboard|EDU
+General Assembly|EDU
+Flatiron School|EDU,CS
+Minerva|EDU
+Common Sense Media|EDU,COM
+DonorsChoose|EDU
+Room to Read|EDU
+Code Nation|EDU,CS
+Hack Club|EDU,CS
+College Advising Corps|EDU
+Peer Health Exchange|EDU,BIO
+Playworks|EDU
+Citizen Schools|EDU
+Teach For All|EDU
+New Teacher Center|EDU
+TNTP|EDU,POL
+Education Trust|EDU,POL
+EdBuild|EDU,POL
+Chiefs for Change|EDU,POL
+Digital Promise|EDU
+ISTE|EDU
+# --- More psychology, people and mental health (added Dec 28)
+Culture Amp|PSY,CS
+15Five|PSY
+BetterUp|PSY
+Torch|PSY
+CoachHub|PSY
+Headway|PSY
+Rula Health|PSY
+Brightside Health|PSY
+Equip Health|PSY,BIO
+Charlie Health|PSY
+Thriveworks|PSY
+Little Otter|PSY
+Bend Health|PSY
+Ellipsis Health|PSY,CS
+Kintsugi|PSY,CS
+Woebot Health|PSY,CS
+Big Health|PSY
+Akili|PSY,CS
+Limbix|PSY
+Pear Therapeutics|PSY,BIO
+Hims|BIO
+Teladoc|BIO,PSY
+Amwell|BIO
+Ginger.io|PSY
+Lattice|PSY,CS
+Gallup|PSY
+Qualtrics|PSY,CS
+SurveyMonkey|PSY,CS
+Momentive|PSY
+Dscout|PSY,ART
+UserTesting|PSY,ART
+Maze|PSY,ART
+Dovetail|PSY,ART
+Behavioral Insights Team|PSY,POL
+ideas42|PSY,POL
+Mathematica|PSY,POL
+MDRC|PSY,POL
+Abt Associates|PSY,POL
+Westat|PSY,POL
+NORC|PSY,POL
+American Institutes for Research|PSY,EDU
+Child Trends|PSY,EDU
+# --- More health and bio employers that use modern job boards (added Dec 28)
+Spring Discovery|BIO
+Inceptive|BIO,CS
+EvolutionaryScale|BIO,CS
+Generate Biomedicines|BIO
+Isomorphic Labs|BIO,CS
+Xaira Therapeutics|BIO
+Eikon Therapeutics|BIO
+Dyno Therapeutics|BIO
+Asimov|BIO
+Synthego|BIO
+Mammoth Biosciences|BIO
+Caribou Biosciences|BIO
+Beam Therapeutics|BIO
+Prime Medicine|BIO
+Verve Therapeutics|BIO
+Intellia|BIO
+CRISPR Therapeutics|BIO
+Sana Biotechnology|BIO
+Lyell|BIO
+Neumora|BIO,PSY
+Karuna|BIO,PSY
+Cerevel|BIO,PSY
+Function Health|BIO
+Superpower|BIO
+Levels|BIO
+Eight Sleep|BIO,ENG
+Everlywell|BIO
+Thorne|BIO
+Parsley Health|BIO
+Galileo|BIO
+Pomelo Care|BIO
+Midi Health|BIO
+Tia|BIO
+Elation Health|BIO,CS
+Healthie|BIO,CS
+Canvas Medical|BIO,CS
+Nourish|BIO
+Season Health|BIO
+Foodsmart|BIO

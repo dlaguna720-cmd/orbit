@@ -20,6 +20,8 @@ jobs:
       - run: pip install requests pyyaml
       - name: Test candidate companies
         run: |
+          python collector/discover.py --recheck
+          cat out/recheck.md >> "$GITHUB_STEP_SUMMARY"
           python collector/discover.py
           cat out/discover.md >> "$GITHUB_STEP_SUMMARY"
       - name: Collect listings from the bigger list

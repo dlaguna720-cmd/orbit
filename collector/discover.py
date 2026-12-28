@@ -53,14 +53,29 @@ def try_greenhouse(name, slug):
     return [j.get("title", "") for j in jobs]
 
 
+def names_company(name, texts):
+    """Lever and Ashby boards don't report a company name, so require the name in the job descriptions."""
+    full = re.sub(r"\s+", " ", name.lower()).strip()
+    blob = " ".join(t.lower() for t in texts[:15])
+    return full in blob or norm(name) in norm(blob[:200000])
+
+
 def try_lever(name, slug):
     data = get(f"https://api.lever.co/v0/postings/{slug}", params={"mode": "json"})
-    return [j.get("text", "") for j in data] if isinstance(data, list) else None
+    if not isinstance(data, list) or not data:
+        return None
+    if not names_company(name, [(j.get("descriptionPlain") or "") + " " + (j.get("additionalPlain") or "") for j in data]):
+        return None
+    return [j.get("text", "") for j in data]
 
 
 def try_ashby(name, slug):
     data = get(f"https://api.ashbyhq.com/posting-api/job-board/{slug}")
-    return [j.get("title", "") for j in data.get("jobs", [])] if isinstance(data, dict) and "jobs" in data else None
+    if not (isinstance(data, dict) and data.get("jobs")):
+        return None
+    if not names_company(name, [j.get("descriptionPlain") or "" for j in data["jobs"]]):
+        return None
+    return [j.get("title", "") for j in data["jobs"]]
 
 
 def try_smartrecruiters(name, slug):
@@ -92,11 +107,40 @@ def probe(entry):
     return None
 
 
+def recheck(a):
+    cfile = ROOT / "companies.yaml"
+    text = cfile.read_text()
+    header = text[:text.index("companies:")]
+    data = yaml.safe_load(text)
+    fns = {"lever": try_lever, "ashby": try_ashby}
+    todo = [c for c in data["companies"] if c["ats"] in fns and not c.get("name_checked")]
+    def one(c):
+        return c, fns[c["ats"]](c["name"], c["token"])
+    with ThreadPoolExecutor(a.workers) as pool:
+        results = list(pool.map(one, todo))
+    drop = {id(c) for c, titles in results if titles is None}
+    for c, titles in results:
+        if titles is not None:
+            c["name_checked"] = True
+    removed = [c["name"] + " (" + c["ats"] + ":" + c["token"] + ")" for c in data["companies"] if id(c) in drop]
+    data["companies"] = [c for c in data["companies"] if id(c) not in drop]
+    print(f"Re-checked {len(todo)} Lever/Ashby boards; removed {len(removed)} that don't name the company (or are empty today):")
+    for r in removed:
+        print("  -", r)
+    (ROOT.parent / "out").mkdir(exist_ok=True)
+    (ROOT.parent / "out" / "recheck.md").write_text("# Name re-check\n\nRemoved " + str(len(removed)) + " boards:\n\n" + "\n".join("- " + r for r in removed) + "\n")
+    if not a.dry_run:
+        cfile.write_text(header + yaml.safe_dump(data, sort_keys=False, width=200))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--recheck", action="store_true", help="re-test Lever and Ashby boards already listed; drop ones that don't name the company")
     a = ap.parse_args()
+    if a.recheck:
+        return recheck(a)
     cfile = ROOT / "companies.yaml"
     text = cfile.read_text()
     header = text[:text.index("companies:")]
@@ -137,8 +181,10 @@ def main():
     if a.dry_run or not found:
         return
     for f in found:
-        data["companies"].append({"name": f["name"], "ats": f["ats"], "token": f["token"],
-                                  "groups": f["groups"] or ["BUS"], "checked": True})
+        entry = {"name": f["name"], "ats": f["ats"], "token": f["token"], "groups": f["groups"] or ["BUS"], "checked": True}
+        if f["ats"] in ("lever", "ashby"):
+            entry["name_checked"] = True
+        data["companies"].append(entry)
     cfile.write_text(header + yaml.safe_dump(data, sort_keys=False, width=200))
     print(f"companies.yaml now lists {len(data['companies'])} companies.")
 

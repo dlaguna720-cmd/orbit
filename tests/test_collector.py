@@ -145,7 +145,7 @@ def test_discover_end_to_end(monkeypatch, tmp_path):
         if url.endswith("/boards/acmerobotics/jobs"):
             return {"jobs": [{"title": "Robotics Intern"}, {"title": "Engineer"}]}
         if "lever.co/v0/postings/shopco" in url:
-            return [{"text": "Marketing Intern"}]
+            return [{"text": "Marketing Intern", "descriptionPlain": "Join Shopco as an intern."}]
         return None
     monkeypatch.setattr(discover, "get", fake_get)
     monkeypatch.setattr(sys, "argv", ["discover.py"])
@@ -154,3 +154,10 @@ def test_discover_end_to_end(monkeypatch, tmp_path):
     names = [(c["name"], c["ats"], c["token"]) for c in yaml.safe_load((root / "companies.yaml").read_text())["companies"]]
     assert ("Acme Robotics", "greenhouse", "acmerobotics") in names and ("Shopco", "lever", "shopco") in names
     assert len(names) == 3
+
+
+def test_lever_name_check(monkeypatch):
+    import discover
+    monkeypatch.setattr(discover, "get", lambda url, **k: [{"text": "Intern", "descriptionPlain": "Runway Financial builds tools"}])
+    assert discover.try_lever("Runway Financial", "runway") == ["Intern"]
+    assert discover.try_lever("Gimlet", "gimlet") is None

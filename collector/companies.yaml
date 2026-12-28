@@ -586,6 +586,7 @@ companies:
   - POL
   - EDU
   checked: true
+  name_checked: true
 - name: Protective
   ats: lever
   token: protective
@@ -593,6 +594,7 @@ companies:
   - COM
   - BUS
   checked: true
+  name_checked: true
 - name: Viget
   ats: lever
   token: viget
@@ -600,6 +602,7 @@ companies:
   - ART
   - CS
   checked: true
+  name_checked: true
 - name: Foth
   ats: lever
   token: foth
@@ -607,12 +610,14 @@ companies:
   - SCI
   - ENG
   checked: true
+  name_checked: true
 - name: TKDA
   ats: lever
   token: tkda
   groups:
   - ENG
   checked: true
+  name_checked: true
 - name: Immuta
   ats: lever
   token: immuta
@@ -620,6 +625,7 @@ companies:
   - ART
   - CS
   checked: true
+  name_checked: true
 - name: Shield AI
   ats: lever
   token: shieldai

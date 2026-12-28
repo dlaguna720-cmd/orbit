@@ -1049,7 +1049,7 @@ function detailsHTML(l,r){
    +f("Covers",(l.covered||[]).join(", "))
    +f("Area",(l.tags||[]).slice(0,4).join(", "))
    +f("What you need",l.needs||"Not listed here. The posting says what to send.",true)
-   +'</div><p class="dsrc">'+(l.auto?"From "+esc(l.co)+"'s own job board. Orbit checks it every night":"Checked against the official program page")+(l.added?" · on Orbit since "+esc(fmtShort(l.added)):"")+'.</p></div>';
+   +'</div><p class="dsrc">'+(l.auto?"From "+esc(l.co)+(/s$/i.test(l.co)?"'":"'s")+" own job board. Orbit checks it every night":"Checked against the official program page")+(l.added?" · on Orbit since "+esc(fmtShort(l.added)):"")+'.</p></div>';
 }
 function visible(){
   let rows=all().map(l=>({l,f:fit(l),sim:similarity(l),n:daysLeft(l)})).filter(r=>r.f.score>-20||state.mine[r.l.id]);

@@ -1,0 +1,49 @@
+name: Nightly internship collection
+
+on:
+  schedule:
+    - cron: "37 11 * * *"   # 3:37 AM Pacific (11:37 UTC) every day
+  workflow_dispatch: {}      # lets you press "Run workflow" by hand
+
+permissions:
+  contents: write            # to commit the refreshed site/listings.json
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyyaml
+
+      - name: Collect listings
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+          USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
+          USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_SERVICE_KEY" ]; then
+            python collector/collect.py
+          else
+            echo "No database secrets yet: running without saving to a database."
+            python collector/collect.py --dry-run
+          fi
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update the site's backup copy of the listings
+        run: |
+          cp out/listings.json site/listings.json
+          git config user.name "orbit-bot"
+          git config user.email "orbit-bot@users.noreply.github.com"
+          git add site/listings.json
+          git diff --cached --quiet || git commit -m "Nightly listings update" && git push
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collector-report
+          path: out/report.md

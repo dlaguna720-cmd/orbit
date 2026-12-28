@@ -1,0 +1,455 @@
+{
+"O-001": [
+"Research",
+"Science",
+"Engineering"
+],
+"O-002": [
+"Research",
+"Engineering",
+"Science"
+],
+"O-003": [
+"Engineering",
+"Science",
+"Tech"
+],
+"O-004": [
+"Research",
+"Health",
+"Science"
+],
+"O-005": [
+"Research",
+"Health"
+],
+"O-006": [
+"Research",
+"Health"
+],
+"O-007": [
+"Research",
+"Science"
+],
+"O-008": [
+"Research",
+"Science",
+"Tech"
+],
+"O-009": [
+"Research",
+"Science"
+],
+"O-010": [
+"Research",
+"Science",
+"Engineering"
+],
+"O-011": [
+"Research",
+"Engineering",
+"Science"
+],
+"O-012": [
+"Research",
+"Science",
+"Environment"
+],
+"O-013": [
+"Research",
+"Health",
+"Science"
+],
+"O-014": [
+"Research",
+"Health"
+],
+"O-015": [
+"Research"
+],
+"O-016": [
+"Science",
+"Environment",
+"Research"
+],
+"O-017": [
+"Arts",
+"Education"
+],
+"O-018": [
+"Arts",
+"Education"
+],
+"O-019": [
+"Arts"
+],
+"O-020": [
+"Education"
+],
+"O-021": [
+"Media"
+],
+"O-022": [
+"Finance",
+"Marketing",
+"Media"
+],
+"O-023": [
+"Media",
+"Policy"
+],
+"O-024": [
+"Media"
+],
+"O-025": [
+"Media"
+],
+"O-026": [
+"Marketing"
+],
+"O-027": [
+"Law"
+],
+"O-028": [
+"Policy"
+],
+"O-030": [
+"Engineering"
+],
+"O-031": [
+"Engineering"
+],
+"O-032": [
+"Engineering"
+],
+"O-033": [
+"Engineering"
+],
+"O-034": [
+"Research"
+],
+"O-035": [
+"Research",
+"Science"
+],
+"O-036": [
+"Research",
+"Science",
+"Engineering",
+"Tech"
+],
+"O-037": [
+"Education"
+],
+"O-038": [
+"Arts"
+],
+"O-040": [
+"Finance"
+],
+"O-041": [
+"Finance"
+],
+"O-042": [
+"Policy",
+"Finance"
+],
+"O-043": [
+"Finance"
+],
+"O-044": [
+"Finance",
+"Tech"
+],
+"O-045": [
+"Marketing"
+],
+"O-046": [
+"Marketing"
+],
+"O-047": [
+"Tech",
+"Engineering"
+],
+"O-048": [
+"Policy",
+"Media"
+],
+"O-049": [
+"Policy"
+],
+"O-050": [
+"Arts"
+],
+"O-051": [
+"Research",
+"Health",
+"Science"
+],
+"O-052": [
+"Research",
+"Health",
+"Science"
+],
+"O-053": [
+"Research",
+"Health",
+"Science"
+],
+"O-054": [
+"Research"
+],
+"O-055": [
+"Law"
+],
+"O-056": [
+"Research"
+],
+"O-057": [
+"Arts",
+"Research"
+],
+"O-058": [
+"Marketing"
+],
+"O-059": [
+"Education"
+],
+"O-060": [
+"Arts",
+"Tech"
+],
+"O-061": [
+"Health",
+"Science",
+"Research"
+],
+"O-062": [
+"Media"
+],
+"O-063": [
+"Finance"
+],
+"O-064": [
+"Finance",
+"Engineering"
+],
+"O-065": [
+"Finance"
+],
+"O-066": [
+"Education",
+"Science"
+],
+"O-067": [
+"Environment",
+"Science"
+],
+"O-068": [
+"Research"
+],
+"O-069": [
+"Research"
+],
+"O-070": [
+"Tech",
+"Marketing"
+],
+"O-071": [
+"Environment",
+"Science"
+],
+"O-072": [
+"Tech",
+"Engineering"
+],
+"O-073": [
+"Law"
+],
+"O-074": [
+"Finance"
+],
+"O-075": [
+"Tech",
+"Engineering"
+],
+"O-076": [
+"Finance"
+],
+"O-077": [
+"Research"
+],
+"O-078": [
+"Research"
+],
+"O-079": [
+"Research",
+"Health",
+"Science"
+],
+"O-080": [
+"Law",
+"Health"
+],
+"O-081": [
+"Finance"
+],
+"O-082": [
+"Tech",
+"Science"
+],
+"O-083": [
+"Tech",
+"Science"
+],
+"O-084": [
+"Tech",
+"Science"
+],
+"O-085": [
+"Research"
+],
+"O-086": [
+"Research"
+],
+"O-087": [
+"Media"
+],
+"O-088": [
+"Media"
+],
+"O-089": [
+"Media",
+"Arts"
+],
+"O-090": [
+"Research"
+],
+"O-091": [
+"Media"
+],
+"O-092": [
+"Media",
+"Arts"
+],
+"O-093": [
+"Arts"
+],
+"O-094": [
+"Environment",
+"Engineering"
+],
+"O-095": [
+"Environment",
+"Science"
+],
+"O-096": [
+"Research",
+"Environment",
+"Science"
+],
+"O-097": [
+"Finance",
+"Media"
+],
+"O-099": [
+"Policy"
+],
+"O-100": [
+"Research",
+"Engineering"
+],
+"O-101": [
+"Research"
+],
+"O-102": [
+"Finance"
+],
+"O-103": [
+"Tech",
+"Engineering"
+],
+"O-104": [
+"Research",
+"Science"
+],
+"O-105": [
+"Education",
+"Environment",
+"Science"
+],
+"O-106": [
+"Education",
+"Science"
+],
+"O-107": [
+"Finance"
+],
+"O-108": [
+"Finance"
+],
+"O-109": [
+"Research",
+"Education"
+],
+"O-110": [
+"Research",
+"Education"
+],
+"O-111": [
+"Tech"
+],
+"O-112": [
+"Arts"
+],
+"O-113": [
+"Policy"
+],
+"O-114": [
+"Research"
+],
+"O-115": [
+"Research"
+],
+"O-116": [
+"Research",
+"Arts"
+],
+"O-117": [
+"Finance"
+],
+"O-118": [
+"Research"
+],
+"O-119": [
+"Research"
+],
+"O-120": [
+"Research"
+],
+"O-121": [
+"Research"
+],
+"O-122": [
+"Research"
+],
+"O-123": [
+"Policy",
+"Research"
+],
+"O-124": [
+"Research",
+"Science"
+],
+"O-125": [
+"Research",
+"Science"
+],
+"O-126": [
+"Engineering"
+],
+"O-127": [
+"Marketing",
+"Media"
+]
+}

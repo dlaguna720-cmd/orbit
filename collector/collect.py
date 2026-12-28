@@ -120,7 +120,9 @@ def to_site(r):
 class Supa:
     def __init__(self, url, key):
         self.base = url.rstrip("/") + "/rest/v1"
-        self.h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+        self.h = {"apikey": key, "Content-Type": "application/json"}
+        if not key.startswith("sb_"):  # older JWT-style keys also go in Authorization; new sb_secret keys must not
+            self.h["Authorization"] = f"Bearer {key}"
 
     def upsert(self, rows):
         for i in range(0, len(rows), 400):

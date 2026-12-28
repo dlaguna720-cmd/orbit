@@ -25,7 +25,9 @@ APPLIED = {"applied", "interview"}
 class Supa:
     def __init__(self, url, key):
         self.url = url.rstrip("/")
-        self.h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+        self.h = {"apikey": key, "Content-Type": "application/json"}
+        if not key.startswith("sb_"):  # older JWT-style keys also go in Authorization; new sb_secret keys must not
+            self.h["Authorization"] = f"Bearer {key}"
 
     def get(self, path, **params):
         r = requests.get(f"{self.url}/rest/v1/{path}", params=params, headers=self.h, timeout=60)

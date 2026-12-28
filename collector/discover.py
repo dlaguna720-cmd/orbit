@@ -114,7 +114,8 @@ def main():
         if norm(name) in have:
             continue
         cands.append((name, groups))
-    cands = list(dict.fromkeys(cands))
+    seen = set()
+    cands = [c for c in cands if not (c[0].lower() in seen or seen.add(c[0].lower()))]
     print(f"Testing {len(cands)} new candidates on 4 job-board systems...")
 
     with ThreadPoolExecutor(a.workers) as pool:

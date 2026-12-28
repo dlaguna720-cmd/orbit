@@ -131,3 +131,26 @@ def test_upsert_rows_share_keys(monkeypatch):
                {"id": "b", "source": "curated", "co": "B", "role": "S", "grp": "BUS", "partly": True, "schools": ["UCLA"]}])
     keys = [set(r) for r in sent[0]]
     assert keys[0] == keys[1] and sent[0][0]["schools"] == [] and sent[0][1]["partly"] is True
+
+
+def test_discover_end_to_end(monkeypatch, tmp_path):
+    import shutil, discover
+    root = tmp_path / "collector"; root.mkdir()
+    (root / "companies.yaml").write_text("# header\ncompanies:\n- name: Gallup\n  ats: greenhouse\n  token: gallup\n  groups: [PSY]\n")
+    (root / "candidates.txt").write_text("# c\nAcme Robotics|ENG\nAcme Robotics|ENG\nGallup|PSY\nNope Co|BUS\nShopco|BUS\n")
+    monkeypatch.setattr(discover, "ROOT", root)
+    def fake_get(url, **kw):
+        if url.endswith("/boards/acmerobotics"):
+            return {"name": "Acme Robotics"}
+        if url.endswith("/boards/acmerobotics/jobs"):
+            return {"jobs": [{"title": "Robotics Intern"}, {"title": "Engineer"}]}
+        if "lever.co/v0/postings/shopco" in url:
+            return [{"text": "Marketing Intern"}]
+        return None
+    monkeypatch.setattr(discover, "get", fake_get)
+    monkeypatch.setattr(sys, "argv", ["discover.py"])
+    discover.main()
+    import yaml
+    names = [(c["name"], c["ats"], c["token"]) for c in yaml.safe_load((root / "companies.yaml").read_text())["companies"]]
+    assert ("Acme Robotics", "greenhouse", "acmerobotics") in names and ("Shopco", "lever", "shopco") in names
+    assert len(names) == 3

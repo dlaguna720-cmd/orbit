@@ -1114,7 +1114,7 @@ function render(){
     const needs=l.needs?'<div class="why"><b>What you need:</b> '+esc(l.needs)+"</div>":"";
     let letw="";
     if(l.letters){
-      const what=typeof l.letters==="number"?l.letters+" recommendation letters":"recommendation letters";
+      const what=typeof l.letters==="number"?l.letters+(l.letters===1?" recommendation letter":" recommendation letters"):"recommendation letters";
       let ask="";const d=dueDate(l);
       if(d&&r.n>=0){const a=new Date(d);a.setDate(a.getDate()-21);ask=a>today?" Ask your recommenders by "+fmtD(a)+".":" Ask your recommenders now.";}
       letw='<div class="letw">Needs '+what+"."+ask+"</div>";

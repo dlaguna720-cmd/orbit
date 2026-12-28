@@ -736,6 +736,7 @@ tbody tr:hover td:not(.n):not(.st){background:#fffdf6}
 input.decide{height:32px;border:1px solid #d4d3cc;border-radius:6px;padding:0 8px;font-size:13px;background:#fff;max-width:160px}
 td.st select[data-res]{width:100%;height:32px;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:#fff;font-size:13px;font-weight:600}
 .olink{font-size:13px;font-weight:600}
+.dest{color:#946200}.dsrc{color:#0b7a5c}
 .icsbtn{display:none;border:0;background:none;padding:0;color:#22308f;font-weight:700;font-size:12.5px;text-decoration:underline;text-align:left}
 body.can-dl .icsbtn{display:inline}
 </style>
@@ -934,13 +935,28 @@ async function calendarAdd(title,iso,desc,alarms){
     return true;
   }catch(e){return false}
 }
+function estDecision(l,a){
+  const t=(l.type||"").toLowerCase(),slow=/research|fellow|scholar/.test(t);
+  if(l.due){const w=slow?42:28;return{iso:addDays(l.due,w),why:(slow?"about 6 weeks":"about 4 weeks")+" after the "+fmtShort(l.due)+" deadline, typical for "+(slow?"programs like this":"internships")}}
+  const base=a.on||isoOf(today);
+  return{iso:addDays(base,21),why:"about 3 weeks after you applied; this one reviews applications as they come in"};
+}
+function decisionInfo(l){
+  const a=(state.apps||{})[l.id]||{};
+  if(a.decide)return{iso:a.decide,src:"you"};
+  if(l.decide)return{iso:l.decide,src:"page"};
+  const e=estDecision(l,a);return{iso:e.iso,src:"estimate",why:e.why};
+}
 function decisionPlan(l){
-  const a=(state.apps||{})[l.id]||{},decide=a.decide||l.decide||"";
-  if(decide&&decide>=isoOf(today))return{iso:decide,kind:"decision",title:"Decision expected: "+l.role+" ("+l.co+")",alarms:[0,4320],
-    desc:"Orbit reminder: decisions for this application are expected today."+(l.link?" Program page: "+l.link:"")};
-  const base=a.on||isoOf(today);let iso=addDays(base,21);if(iso<isoOf(today))iso=addDays(isoOf(today),7);
+  const a=(state.apps||{})[l.id]||{},d=decisionInfo(l),t0=isoOf(today);
+  const link=l.link?" Program page: "+l.link:"";
+  if(d.iso>=t0&&d.src!=="estimate")return{iso:d.iso,kind:"decision",title:"Decision expected: "+l.role+" ("+l.co+")",alarms:[0,4320],
+    desc:"Orbit reminder: decisions for this application are expected today."+link};
+  if(d.iso>=t0)return{iso:d.iso,kind:"estimate",title:"Decision likely around now: "+l.role+" ("+l.co+")",alarms:[0],
+    desc:"Orbit reminder: decisions usually come out around now ("+d.why+"). Check your email and the application portal."+link};
+  const iso=addDays(t0,7);
   return{iso,kind:"checkin",title:"Check in on your application: "+l.role+" ("+l.co+")",alarms:[0],
-    desc:"Orbit reminder: you applied on "+fmtShort(base)+". If you haven't heard back, check your email and the application portal, or send a short follow-up."+(l.link?" Program page: "+l.link:"")};
+    desc:"Orbit reminder: the expected decision date has passed. If you haven't heard back, check your email and the application portal, or send a short follow-up."+link};
 }
 async function remindDecision(id,btn){
   const l=byId(id);if(!l)return;const p=decisionPlan(l);
@@ -950,16 +966,16 @@ async function remindDecision(id,btn){
 }
 function appliedRow(r,i){
   const l=r.l,id=esc(l.id),st=state.mine[l.id],a=(state.apps||{})[l.id]||{};
-  const decide=a.decide||l.decide||"";
+  const di=decisionInfo(l),decide=di.iso;
   const res='<select data-res="'+id+'" aria-label="Result for '+esc(l.role)+'">'+RESULT.map(([v,t])=>'<option value="'+v+'"'+(v===st?" selected":"")+">"+t+"</option>").join("")+"</select>";
   const dIn='<input type="date" class="decide" data-decide="'+id+'" value="'+esc(decide)+'" aria-label="Date decisions come out for '+esc(l.role)+'">'+
-    (!a.decide&&l.decide?'<div class="why">From the program page</div>':!decide?'<div class="why">Not posted? Leave blank for a 3-week check-in.</div>':"");
+    (di.src==="page"?'<div class="why dsrc">From the program page</div>':di.src==="estimate"?'<div class="why dest">Estimate: '+esc(di.why)+'. Change it if you hear a date.</div>':'<div class="why">Your date</div>');
   let rem="";
   const cs=(state.decal||{})[l.id],p=decisionPlan(l);
   if(["offer","no","withdrew"].includes(st))rem='<span class="soft">Done</span>';
-  else if(cs&&cs.mode==="added"&&cs.iso===p.iso)rem='<div class="calok">'+CHECK+"<span>"+(cs.kind==="decision"?"Added for "+esc(fmtShort(cs.iso))+", when decisions are expected. Reminders that morning and 3 days before.":"Added a check-in for "+esc(fmtShort(cs.iso))+", three weeks after you applied.")+"</span></div>";
+  else if(cs&&cs.mode==="added"&&cs.iso===p.iso)rem='<div class="calok">'+CHECK+"<span>"+(cs.kind==="decision"?"Added for "+esc(fmtShort(cs.iso))+", when decisions are expected. Reminders that morning and 3 days before.":cs.kind==="estimate"?"Added for around "+esc(fmtShort(cs.iso))+", when decisions usually come out. Change the date if you hear one and add it again.":"Added a check-in for "+esc(fmtShort(cs.iso))+".")+"</span></div>";
   else if(cs&&cs.mode==="links"&&cs.iso===p.iso)rem='<div class="calfb"><span>Save it to your calendar:</span><a href="'+esc(gcalHref(p.title,p.iso,p.desc))+'" target="_blank" rel="noopener">Google Calendar</a>'+icsLink(p.title,p.iso,p.desc,p.alarms,"Apple or Outlook (.ics)")+'</div>';
-  else rem='<button class="calbtn" data-remind="'+id+'">'+(p.kind==="decision"?"Remind me on "+esc(fmtShort(p.iso)):"Remind me to check in")+"</button>";
+  else rem='<button class="calbtn" data-remind="'+id+'">'+(p.kind==="decision"?"Remind me on "+esc(fmtShort(p.iso)):p.kind==="estimate"?"Remind me around "+esc(fmtShort(p.iso)):"Remind me to check in")+"</button>";
   const cls=st==="offer"?" s-offer":st==="interview"?" s-interview":st==="no"||st==="withdrew"?" s-no":" s-applied";
   return'<tr class="mine'+(l.id===justAdded?" just":"")+'"><td class="n">'+(i+1)+"</td>"
     +'<td class="co" data-label="Organization"><div>'+esc(l.co)+(l.loc?'<div class="why">'+esc(l.loc)+"</div>":"")+"</div></td>"
@@ -1072,8 +1088,8 @@ function render(){
   if(!["you","mine","applied","all"].includes(state.view))state.view="you";state.like=null;
   const rows=visible();
   const total=all().filter(l=>fit(l).score>-20).length;
-  $("thead").innerHTML=state.view==="applied"?'<tr><th class="n"></th><th>Organization</th><th>Role</th><th>Applied</th><th>Decision expected</th><th>Result</th><th>Reminder</th></tr>':'<tr><th class="n"></th><th>Fit</th><th>Organization</th><th>Role</th><th>Pay</th><th>Due</th><th>Status</th></tr>';
-  $("showing").firstChild.textContent=state.view==="applied"?(rows.length?"Everything you've applied to, newest first. Add the date decisions come out and Orbit can remind you. ":""):state.view==="you"?"Showing the "+rows.length+" of "+total+" listings that fit your profile. ":state.view==="all"?"Showing all "+total+" listings, best fits first. ":"";
+  $("thead").innerHTML=state.view==="applied"?'<tr><th class="n"></th><th>Organization</th><th>Role</th><th>Applied</th><th>Decisions come out</th><th>Result</th><th>Reminder</th></tr>':'<tr><th class="n"></th><th>Fit</th><th>Organization</th><th>Role</th><th>Pay</th><th>Due</th><th>Status</th></tr>';
+  $("showing").firstChild.textContent=state.view==="applied"?(rows.length?"Everything you've applied to, newest first. Orbit shows the decision date when the program posts one and an estimate when it doesn't. ":""):state.view==="you"?"Showing the "+rows.length+" of "+total+" listings that fit your profile. ":state.view==="all"?"Showing all "+total+" listings, best fits first. ":"";
   $("showAll").hidden=state.view!=="you";
   if(!rows.length){
     const msg=state.view==="applied"?"Nothing here yet. When you send an application, press Mark applied on it in My list and it moves here.":state.view==="mine"?(Object.keys(state.mine).length?"Everything in your list is in Applied now. Add more from For you.":"Your list is empty. Add a role from For you to start tracking it."):state.view==="you"?"Nothing fits this profile yet. Add an interest or two, or see all listings.":"Nothing here yet. Try another view or adjust your profile.";

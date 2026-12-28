@@ -3,8 +3,8 @@
 # token: the company's name in its job-board address, e.g. boards.greenhouse.io/<token>,
 #        jobs.lever.co/<token>, jobs.ashbyhq.com/<token>, jobs.smartrecruiters.com/<token>
 # groups: majors the company usually hires interns for (only used as a hint)
-# checked: true = seen working in Orbit's own sheet. The rest come from general knowledge;
-#          after each run, out/report.md lists any board that doesn't exist so you can fix or delete it.
+# checked: true = confirmed working in a real collector run (Dec 28, 2026).
+# After each run, the run summary lists any board that doesn't exist so you can fix or delete it.
 # To add a company: open one of its job posts, copy the token from the address, add a line.
 companies:
 - name: Airbnb
@@ -13,12 +13,14 @@ companies:
   groups:
   - CS
   - BUS
+  checked: true
 - name: Stripe
   ats: greenhouse
   token: stripe
   groups:
   - CS
   - BUS
+  checked: true
 - name: Robinhood
   ats: greenhouse
   token: robinhood
@@ -32,244 +34,281 @@ companies:
   groups:
   - CS
   - BUS
+  checked: true
 - name: Dropbox
   ats: greenhouse
   token: dropbox
   groups:
   - CS
+  checked: true
 - name: Pinterest
   ats: greenhouse
   token: pinterest
   groups:
   - CS
   - ART
+  checked: true
 - name: Reddit
   ats: greenhouse
   token: reddit
   groups:
   - CS
   - COM
+  checked: true
 - name: Discord
   ats: greenhouse
   token: discord
   groups:
   - CS
+  checked: true
 - name: Figma
   ats: greenhouse
   token: figma
   groups:
   - ART
   - CS
+  checked: true
 - name: Databricks
   ats: greenhouse
   token: databricks
   groups:
   - CS
+  checked: true
 - name: Cloudflare
   ats: greenhouse
   token: cloudflare
   groups:
   - CS
+  checked: true
 - name: Twitch
   ats: greenhouse
   token: twitch
   groups:
   - CS
   - COM
+  checked: true
 - name: Lyft
   ats: greenhouse
   token: lyft
   groups:
   - CS
   - BUS
+  checked: true
 - name: Instacart
   ats: greenhouse
   token: instacart
   groups:
   - CS
   - BUS
+  checked: true
 - name: Gusto
   ats: greenhouse
   token: gusto
   groups:
   - CS
   - BUS
+  checked: true
 - name: Brex
   ats: greenhouse
   token: brex
   groups:
   - BUS
   - CS
+  checked: true
 - name: Affirm
   ats: greenhouse
   token: affirm
   groups:
   - CS
   - BUS
+  checked: true
 - name: Chime
   ats: greenhouse
   token: chime
   groups:
   - CS
   - BUS
+  checked: true
 - name: Squarespace
   ats: greenhouse
   token: squarespace
   groups:
   - ART
   - CS
+  checked: true
 - name: Duolingo
   ats: greenhouse
   token: duolingo
   groups:
   - CS
   - EDU
+  checked: true
 - name: Asana
   ats: greenhouse
   token: asana
   groups:
   - CS
+  checked: true
 - name: Samsara
   ats: greenhouse
   token: samsara
   groups:
   - CS
   - ENG
+  checked: true
 - name: Roblox
   ats: greenhouse
   token: roblox
   groups:
   - CS
   - ART
+  checked: true
 - name: Datadog
   ats: greenhouse
   token: datadog
   groups:
   - CS
+  checked: true
 - name: MongoDB
   ats: greenhouse
   token: mongodb
   groups:
   - CS
+  checked: true
 - name: Elastic
   ats: greenhouse
   token: elastic
   groups:
   - CS
+  checked: true
 - name: Twilio
   ats: greenhouse
   token: twilio
   groups:
   - CS
+  checked: true
 - name: Okta
   ats: greenhouse
   token: okta
   groups:
   - CS
+  checked: true
 - name: Toast
   ats: greenhouse
   token: toast
   groups:
   - CS
   - BUS
+  checked: true
 - name: Peloton
   ats: greenhouse
   token: peloton
   groups:
   - CS
   - BUS
-- name: Etsy
-  ats: greenhouse
-  token: etsy
-  groups:
-  - CS
-  - ART
+  checked: true
 - name: Vox Media
   ats: greenhouse
   token: voxmedia
   groups:
   - COM
+  checked: true
 - name: BuzzFeed
   ats: greenhouse
   token: buzzfeed
   groups:
   - COM
+  checked: true
 - name: Axios
   ats: greenhouse
   token: axios
   groups:
   - COM
+  checked: true
 - name: Point72
   ats: greenhouse
   token: point72
   groups:
   - BUS
+  checked: true
 - name: Akuna Capital
   ats: greenhouse
   token: akunacapital
   groups:
   - BUS
   - CS
+  checked: true
 - name: IMC Trading
   ats: greenhouse
   token: imc
   groups:
   - BUS
   - CS
+  checked: true
 - name: Jump Trading
   ats: greenhouse
   token: jumptrading
   groups:
   - BUS
   - CS
+  checked: true
 - name: Virtu Financial
   ats: greenhouse
   token: virtu
   groups:
   - BUS
+  checked: true
 - name: Anthropic
   ats: greenhouse
   token: anthropic
   groups:
   - CS
+  checked: true
 - name: Scale AI
   ats: greenhouse
   token: scaleai
   groups:
   - CS
+  checked: true
 - name: Waymo
   ats: greenhouse
   token: waymo
   groups:
   - CS
   - ENG
+  checked: true
 - name: Nuro
   ats: greenhouse
   token: nuro
   groups:
   - ENG
   - CS
+  checked: true
 - name: Relativity Space
   ats: greenhouse
   token: relativity
   groups:
   - ENG
+  checked: true
 - name: Rocket Lab
   ats: greenhouse
   token: rocketlab
   groups:
   - ENG
+  checked: true
 - name: Astranis
   ats: greenhouse
   token: astranis
   groups:
   - ENG
+  checked: true
 - name: Anduril
   ats: greenhouse
   token: andurilindustries
   groups:
   - ENG
   - CS
+  checked: true
 - name: SpaceX
   ats: greenhouse
   token: spacex
@@ -317,549 +356,229 @@ companies:
   token: flexport
   groups:
   - BUS
+  checked: true
 - name: Faire
   ats: greenhouse
   token: faire
   groups:
   - BUS
   - CS
-- name: Benchling
-  ats: greenhouse
-  token: benchling
-  groups:
-  - BIO
-  - CS
-- name: Tempus
-  ats: greenhouse
-  token: tempus
-  groups:
-  - BIO
-  - CS
+  checked: true
 - name: Ginkgo Bioworks
   ats: greenhouse
   token: ginkgobioworks
   groups:
   - BIO
-- name: 23andMe
-  ats: greenhouse
-  token: twentythreeandme
-  groups:
-  - BIO
-- name: Color Health
-  ats: greenhouse
-  token: color
-  groups:
-  - BIO
-- name: insitro
-  ats: greenhouse
-  token: insitro
-  groups:
-  - BIO
-  - CS
+  checked: true
 - name: Khan Academy
   ats: greenhouse
   token: khanacademy
   groups:
   - EDU
+  checked: true
 - name: Code for America
   ats: greenhouse
   token: codeforamerica
   groups:
   - POL
   - CS
-- name: Coursera
-  ats: greenhouse
-  token: coursera
-  groups:
-  - EDU
-  - CS
+  checked: true
 - name: Newsela
   ats: greenhouse
   token: newsela
   groups:
   - EDU
-- name: Grammarly
-  ats: greenhouse
-  token: grammarly
-  groups:
-  - CS
-  - COM
+  checked: true
 - name: Hudl
   ats: greenhouse
   token: hudl
   groups:
   - CS
-- name: Wayfair
-  ats: greenhouse
-  token: wayfair
-  groups:
-  - BUS
-  - CS
-- name: Compass
-  ats: greenhouse
-  token: compass
-  groups:
-  - BUS
+  checked: true
 - name: Carta
   ats: greenhouse
   token: carta
   groups:
   - BUS
   - CS
+  checked: true
 - name: SoFi
   ats: greenhouse
   token: sofi
   groups:
   - BUS
   - CS
-- name: NerdWallet
-  ats: greenhouse
-  token: nerdwallet
-  groups:
-  - BUS
-  - COM
+  checked: true
 - name: Betterment
   ats: greenhouse
   token: betterment
   groups:
   - BUS
-- name: Marqeta
-  ats: greenhouse
-  token: marqeta
-  groups:
-  - BUS
-  - CS
-- name: BlockFi
-  ats: greenhouse
-  token: blockfi
-  groups:
-  - BUS
-- name: Chainalysis
-  ats: greenhouse
-  token: chainalysis
-  groups:
-  - CS
-  - POL
-- name: Palantir
-  ats: greenhouse
-  token: palantirtechnologies
-  groups:
-  - CS
-- name: Applied Intuition
-  ats: greenhouse
-  token: appliedintuition
-  groups:
-  - CS
-  - ENG
-- name: Zipline
-  ats: greenhouse
-  token: zipline
-  groups:
-  - ENG
-- name: Joby Aviation
-  ats: greenhouse
-  token: joby
-  groups:
-  - ENG
+  checked: true
 - name: Archer Aviation
   ats: greenhouse
   token: archer
   groups:
   - ENG
-- name: Boom Supersonic
-  ats: greenhouse
-  token: boomsupersonic
-  groups:
-  - ENG
-- name: Form Energy
-  ats: greenhouse
-  token: formenergy
-  groups:
-  - ENG
-  - SCI
+  checked: true
 - name: Redwood Materials
   ats: greenhouse
   token: redwoodmaterials
   groups:
   - ENG
   - SCI
-- name: Commonwealth Fusion Systems
-  ats: greenhouse
-  token: commonwealthfusionsystems
-  groups:
-  - ENG
-  - SCI
-- name: Heliogen
-  ats: greenhouse
-  token: heliogen
-  groups:
-  - SCI
-  - ENG
+  checked: true
 - name: Watershed
   ats: greenhouse
   token: watershed
   groups:
   - SCI
   - CS
-- name: Patagonia
-  ats: greenhouse
-  token: patagonia
-  groups:
-  - SCI
-  - BUS
-- name: Allbirds
-  ats: greenhouse
-  token: allbirds
-  groups:
-  - BUS
-  - ART
-- name: Warby Parker
-  ats: greenhouse
-  token: warbyparker
-  groups:
-  - BUS
-  - ART
+  checked: true
 - name: Glossier
   ats: greenhouse
   token: glossier
   groups:
   - BUS
   - ART
+  checked: true
 - name: Everlane
   ats: greenhouse
   token: everlane
   groups:
   - BUS
   - ART
+  checked: true
 - name: SeatGeek
   ats: greenhouse
   token: seatgeek
   groups:
   - CS
   - BUS
-- name: Spotify
-  ats: greenhouse
-  token: spotify
-  groups:
-  - CS
-  - COM
-- name: The New York Times
-  ats: greenhouse
-  token: nytimes
-  groups:
-  - COM
-  - CS
-- name: The Athletic
-  ats: greenhouse
-  token: theathletic
-  groups:
-  - COM
-- name: VICE Media
-  ats: greenhouse
-  token: vice
-  groups:
-  - COM
-- name: Conde Nast
-  ats: greenhouse
-  token: conde
-  groups:
-  - COM
-  - ART
+  checked: true
 - name: Hearst
   ats: greenhouse
   token: hearst
   groups:
   - COM
-- name: iHeartMedia
-  ats: greenhouse
-  token: iheartmedia
-  groups:
-  - COM
+  checked: true
 - name: Lucid Motors
   ats: greenhouse
   token: lucidmotors
   groups:
   - ENG
-- name: Rivian
-  ats: greenhouse
-  token: rivian
-  groups:
-  - ENG
-- name: Tesla
-  ats: greenhouse
-  token: tesla
-  groups:
-  - ENG
-- name: Zoox
-  ats: greenhouse
-  token: zoox
-  groups:
-  - ENG
-  - CS
-- name: Aurora Innovation
-  ats: greenhouse
-  token: aurorainnovation
-  groups:
-  - CS
-  - ENG
-- name: Cruise
-  ats: greenhouse
-  token: cruise
-  groups:
-  - CS
-  - ENG
+  checked: true
 - name: Lattice
   ats: greenhouse
   token: lattice
   groups:
   - PSY
   - CS
+  checked: true
 - name: Greenhouse
   ats: greenhouse
   token: greenhouse
   groups:
   - PSY
   - CS
-- name: HubSpot
-  ats: greenhouse
-  token: hubspot
-  groups:
-  - BUS
-  - CS
-- name: Zendesk
-  ats: greenhouse
-  token: zendesk
-  groups:
-  - CS
-  - BUS
+  checked: true
 - name: Intercom
   ats: greenhouse
   token: intercom
   groups:
   - CS
+  checked: true
 - name: Klaviyo
   ats: greenhouse
   token: klaviyo
   groups:
   - BUS
   - CS
+  checked: true
 - name: Attentive
   ats: greenhouse
   token: attentive
   groups:
   - BUS
-- name: Podium
-  ats: greenhouse
-  token: podium
-  groups:
-  - BUS
+  checked: true
 - name: Qualtrics
   ats: greenhouse
   token: qualtrics
   groups:
   - PSY
   - CS
-- name: McKinsey
-  ats: greenhouse
-  token: mckinsey
-  groups:
-  - BUS
-- name: Analysis Group
-  ats: greenhouse
-  token: analysisgroup
-  groups:
-  - BUS
+  checked: true
 - name: Cornerstone Research
   ats: greenhouse
   token: cornerstone
   groups:
   - BUS
+  checked: true
 - name: Keystone Strategy
   ats: greenhouse
   token: keystonestrategy
   groups:
   - BUS
-- name: L.E.K. Consulting
-  ats: greenhouse
-  token: lek
-  groups:
-  - BUS
-- name: Oliver Wyman
-  ats: greenhouse
-  token: oliverwyman
-  groups:
-  - BUS
-- name: Blackstone
-  ats: greenhouse
-  token: blackstone
-  groups:
-  - BUS
-- name: KKR
-  ats: greenhouse
-  token: kkr
-  groups:
-  - BUS
-- name: The Carlyle Group
-  ats: greenhouse
-  token: carlyle
-  groups:
-  - BUS
-- name: Apollo
-  ats: greenhouse
-  token: apolloglobalmanagement
-  groups:
-  - BUS
-- name: Bridgewater Associates
-  ats: greenhouse
-  token: bridgewater
-  groups:
-  - BUS
-- name: Millennium
-  ats: greenhouse
-  token: millennium
-  groups:
-  - BUS
-- name: Citadel
-  ats: greenhouse
-  token: citadel
-  groups:
-  - BUS
-  - CS
-- name: DRW
-  ats: greenhouse
-  token: drw
-  groups:
-  - BUS
-  - CS
+  checked: true
 - name: Optiver
   ats: greenhouse
   token: optiver
   groups:
   - BUS
   - CS
-- name: Hudson River Trading
-  ats: greenhouse
-  token: hudsonrivertrading
-  groups:
-  - BUS
-  - CS
-- name: Susquehanna
-  ats: greenhouse
-  token: sig
-  groups:
-  - BUS
-  - CS
-- name: Two Sigma
-  ats: greenhouse
-  token: twosigma
-  groups:
-  - BUS
-  - CS
-- name: D. E. Shaw
-  ats: greenhouse
-  token: deshaw
-  groups:
-  - BUS
-  - CS
+  checked: true
 - name: Jane Street
   ats: greenhouse
   token: janestreet
   groups:
   - BUS
   - CS
-- name: Old Mission
-  ats: greenhouse
-  token: oldmissioncapital
-  groups:
-  - BUS
-- name: Peak6
-  ats: greenhouse
-  token: peakfive
-  groups:
-  - BUS
-- name: Belvedere Trading
-  ats: greenhouse
-  token: belvederetrading
-  groups:
-  - BUS
-- name: Wolverine Trading
-  ats: greenhouse
-  token: wolverine
-  groups:
-  - BUS
-- name: Tower Research Capital
-  ats: greenhouse
-  token: tower
-  groups:
-  - BUS
-  - CS
+  checked: true
 - name: PDT Partners
   ats: greenhouse
   token: pdtpartners
   groups:
   - BUS
   - CS
-- name: Headlands Technologies
-  ats: greenhouse
-  token: headlands
-  groups:
-  - BUS
-  - CS
+  checked: true
 - name: Palantir
   ats: lever
   token: palantir
   groups:
   - CS
-- name: Plaid
-  ats: lever
-  token: plaid
-  groups:
-  - CS
-  - BUS
-- name: Netlify
-  ats: lever
-  token: netlify
-  groups:
-  - CS
+  checked: true
 - name: Wealthfront
   ats: lever
   token: wealthfront
   groups:
   - BUS
   - CS
+  checked: true
 - name: Veeva Systems
   ats: lever
   token: veeva
   groups:
   - BIO
   - CS
+  checked: true
 - name: Outreach
   ats: lever
   token: outreach
   groups:
   - BUS
-- name: Quizlet
-  ats: lever
-  token: quizlet
-  groups:
-  - EDU
-  - CS
+  checked: true
 - name: Ro
   ats: lever
   token: ro
   groups:
   - BIO
-- name: Kraken
-  ats: lever
-  token: kraken
-  groups:
-  - BUS
-  - CS
+  checked: true
 - name: Binance
   ats: lever
   token: binance
   groups:
   - BUS
+  checked: true
 - name: Emerson Collective
   ats: lever
   token: emersoncollective
@@ -907,184 +626,169 @@ companies:
   groups:
   - ENG
   - CS
-- name: Saronic
-  ats: lever
-  token: saronic
-  groups:
-  - ENG
+  checked: true
 - name: WHOOP
   ats: lever
   token: whoop
   groups:
   - BIO
   - CS
-- name: Leidos
-  ats: lever
-  token: leidos
-  groups:
-  - ENG
-  - CS
-- name: Cohere
-  ats: lever
-  token: cohere
-  groups:
-  - CS
-- name: Mistral AI
-  ats: lever
-  token: mistral
-  groups:
-  - CS
+  checked: true
 - name: OpenAI
   ats: ashby
   token: openai
   groups:
   - CS
+  checked: true
 - name: Ramp
   ats: ashby
   token: ramp
   groups:
   - BUS
   - CS
+  checked: true
 - name: Notion
   ats: ashby
   token: notion
   groups:
   - CS
+  checked: true
 - name: Linear
   ats: ashby
   token: linear
   groups:
   - CS
+  checked: true
 - name: Vercel
   ats: ashby
   token: vercel
   groups:
   - CS
-- name: Deel
-  ats: ashby
-  token: deel
-  groups:
-  - BUS
+  checked: true
 - name: Replit
   ats: ashby
   token: replit
   groups:
   - CS
+  checked: true
 - name: Supabase
   ats: ashby
   token: supabase
   groups:
   - CS
+  checked: true
 - name: PostHog
   ats: ashby
   token: posthog
   groups:
   - CS
+  checked: true
 - name: Mercury
   ats: ashby
   token: mercury
   groups:
   - BUS
   - CS
+  checked: true
 - name: Zapier
   ats: ashby
   token: zapier
   groups:
   - CS
+  checked: true
 - name: Hex
   ats: ashby
   token: hex
   groups:
   - CS
+  checked: true
 - name: Modal
   ats: ashby
   token: modal
   groups:
   - CS
-- name: Runway
-  ats: ashby
-  token: runwayml
-  groups:
-  - ART
-  - CS
+  checked: true
 - name: ElevenLabs
   ats: ashby
   token: elevenlabs
   groups:
   - CS
   - COM
+  checked: true
 - name: Perplexity
   ats: ashby
   token: perplexity
   groups:
   - CS
-- name: Cursor
-  ats: ashby
-  token: anysphere
-  groups:
-  - CS
+  checked: true
 - name: Quora
   ats: ashby
   token: quora
   groups:
   - CS
+  checked: true
 - name: Harvey
   ats: ashby
   token: harvey
   groups:
   - POL
   - CS
-- name: Clay
-  ats: ashby
-  token: clay
-  groups:
-  - BUS
+  checked: true
 - name: Sierra
   ats: ashby
   token: sierra
   groups:
   - CS
+  checked: true
 - name: Decagon
   ats: ashby
   token: decagon
   groups:
   - CS
+  checked: true
 - name: Visa
   ats: smartrecruiters
   token: Visa
   groups:
   - BUS
   - CS
+  checked: true
 - name: Bosch
   ats: smartrecruiters
   token: BoschGroup
   groups:
   - ENG
+  checked: true
 - name: Ubisoft
   ats: smartrecruiters
   token: Ubisoft2
   groups:
   - ART
   - CS
+  checked: true
 - name: ServiceNow
   ats: smartrecruiters
   token: ServiceNow
   groups:
   - CS
   - BUS
+  checked: true
 - name: McDonald's
   ats: smartrecruiters
   token: McDonaldsCorporation
   groups:
   - BUS
+  checked: true
 - name: Block
   ats: smartrecruiters
   token: SquareInc
   groups:
   - BUS
   - CS
+  checked: true
 - name: Western Digital
   ats: smartrecruiters
   token: WesternDigital
   groups:
   - ENG
+  checked: true

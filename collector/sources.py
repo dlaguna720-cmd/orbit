@@ -178,6 +178,9 @@ def _short(text, limit=140):
 
 def _decide(r):
     from classify import decision_from_text
+    stated = _date(r.get("Decisions by"))
+    if stated:
+        return stated
     return decision_from_text(" ".join([r.get("Eligibility notes") or "", r.get("Dates and term") or "", r.get("Source note") or ""])) or None
 
 

@@ -38,7 +38,7 @@ US_RE = re.compile(rf"\b(United States|U\.S\.A?\.?|USA|US|{US_STATES})\b|,\s*({U
                    r"San Diego|San Jose|Palo Alto|Mountain View|Menlo Park|Pittsburgh|Portland|Phoenix|"
                    r"Salt Lake City|Minneapolis|Detroit|Nashville|Raleigh|Charlotte)\b")
 NON_US_RE = re.compile(r"\b(Canada|Toronto|Vancouver|Montreal|London|United Kingdom|UK|Ireland|Dublin|India|"
-                       r"Bangalore|Bengaluru|Hyderabad|Singapore|Germany|Berlin|Munich|France|Paris|Netherlands|"
+                       r"Bangalore|Bengaluru|Hyderabad|Amsterdam|Rotterdam|Utrecht|Eindhoven|Singapore|Germany|Berlin|Munich|France|Paris|Netherlands|"
                        r"Amsterdam|Spain|Madrid|Barcelona|Poland|Warsaw|Japan|Tokyo|Australia|Sydney|Melbourne|"
                        r"Brazil|Mexico|Israel|Tel Aviv|China|Hong Kong|Korea|Seoul|Philippines|Manila|"
                        r"Switzerland|Zurich|Sweden|Stockholm|Denmark|Italy|Portugal|Lisbon|Argentina|Colombia|"
@@ -63,10 +63,12 @@ def is_us(location, country=""):
             return True
         if c:
             return False
-    if US_RE.search(loc):
+    if re.search(r"\b(United States|USA|U\.S\.A?)\b", loc):
         return True
     if NON_US_RE.search(loc):
         return False
+    if US_RE.search(loc):
+        return True
     return bool(re.search(r"\bremote\b", loc, re.I)) and not NON_US_RE.search(loc)
 
 
@@ -99,7 +101,7 @@ GROUPS = {
            r"security engineer|infrastructure|mobile engineer|ios|android|quantitative developer|algorithm",
     "ENG": r"mechanical|electrical|civil|chemical engineer|aerospace|hardware|manufacturing|industrial engineer|"
            r"structural|systems engineer|controls|propulsion|avionics|robotics|process engineer|"
-           r"field engineer|construction|project engineer|engineering intern",
+           r"field engineer|construction|project engineer|engineering intern|geotechnical|reliability|\\bengineering\\b",
     "BUS": r"finance|financial|accounting|accountant|audit|tax\b|investment|banking|equity|trading|trader|"
            r"quantitative research|economics|consult|strategy|business operations|bizops|sales|account manager|"
            r"business development|supply chain|procurement|operations|product manag|real estate|risk|"

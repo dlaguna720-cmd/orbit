@@ -1062,7 +1062,8 @@ function visible(){
     if(+fl.gpa>0&&l.gpa&&l.gpa>+fl.gpa)return false;
     return true;
   });
-  if(v==="you")rows=rows.filter(r=>r.f.score>=2||r.sim>=3||state.mine[r.l.id]);
+  let pool=[];
+  if(v==="you"){pool=rows.filter(r=>!(r.f.score>=2||r.sim>=3||state.mine[r.l.id]));rows=rows.filter(r=>r.f.score>=2||r.sim>=3||state.mine[r.l.id]);}
   if(window.ORB_NEWONLY&&(v==="you"||v==="all"))rows=rows.filter(r=>isNew(r.l));
   if(v==="mine")rows=rows.filter(r=>state.mine[r.l.id]==="saved");
   if(v==="applied"){rows=rows.filter(r=>APPLIED.includes(state.mine[r.l.id]));const ap=id=>((state.apps||{})[id]||{}).on||"";return rows.sort((a,b)=>ap(b.l.id).localeCompare(ap(a.l.id)))}
@@ -1077,7 +1078,32 @@ function visible(){
     rows.forEach(r=>{const k=r.l.co;seen[k]=(seen[k]||0)+1;(seen[k]<=2?first:later).push(r)});
     rows=first.concat(later);
   }
+  if(v==="you"&&rows.length<MIN_MATCHES&&!window.ORB_NEWONLY){
+    const extra=broadMatches(pool,MIN_MATCHES-rows.length);
+    if(extra.length){extra[0].broadStart=true;rows=rows.concat(extra)}
+  }
+  window.ORB_SHORT=v==="you"&&rows.length<MIN_MATCHES&&Object.values(state.filters||{}).some(x=>x&&x!=="0");
   return rows;
+}
+const MIN_MATCHES=24;
+const RELATED={BUS:["COM","POL","CS"],POL:["COM","BUS","PSY","EDU"],PSY:["BIO","EDU","POL"],BIO:["SCI","PSY"],SCI:["BIO","ENG"],ENG:["CS","SCI"],CS:["ENG","BUS"],ART:["COM","CS"],COM:["ART","BUS","POL"],EDU:["PSY","POL"]};
+function broadMatches(pool,need){
+  const p=state.profile,rel=RELATED[p.major]||[],ints=p.interests||[];
+  const scored=pool.filter(r=>r.f.score>-5&&(r.n===null||r.n>=0)&&!r.l.custom).map(r=>{
+    const l=r.l;let s=0,why="";
+    const tagHit=(l.tags||[]).filter(t=>ints.includes(t));
+    if(tagHit.length){s+=3;why="Matches "+tagHit.slice(0,2).join(", ")}
+    if(rel.includes(l.group)){s+=2;why=why||"Related to your major"}
+    else if((l.also||[]).some(g=>rel.includes(g))){s+=1.5;why=why||"Related to your major"}
+    if((l.also||[]).includes("ANY")||l.group==="ANY"){s+=1.5;why=why||"Open to any major"}
+    if((l.yrs||"")[+p.year-1]==="Y")s+=0.5;
+    if(r.n!==null&&r.n<=45)s+=0.3;
+    if(!why)why=(l.covered||[]).length?"Covers "+l.covered.join(", ").toLowerCase():(l.yrs||"")[+p.year-1]==="Y"?"Open to "+YEARS[+p.year].toLowerCase()+"s":"Fits your filters";
+    return{...r,bs:s,broad:true,broadWhy:why};
+  }).filter(r=>r.bs>0).sort((a,b)=>(b.bs-a.bs)||((a.n??9999)-(b.n??9999)));
+  const per={},out=[];
+  for(const r of scored){const c=r.l.co;if((per[c]||0)>=2)continue;per[c]=(per[c]||0)+1;out.push(r);if(out.length>=need)break}
+  return out;
 }
 function render(){
   const p=state.profile;
@@ -1170,8 +1196,8 @@ function render(){
     const gtag=l.group?'<span class="gtag g-'+esc(l.group)+'">'+esc(GROUP_SHORT[l.group]||"")+"</span>":"";
     const ttag=l.type?'<span class="ttag">'+esc(l.type)+"</span>":"";
     const opens=l.opens?'<span class="pill p-open">Opens soon</span> ':"";
-    return'<tr data-row="'+id+'" class="'+(l.id===justAdded?"just ":"")+(ORB_OPEN[l.id]?"open ":"")+(st?"mine ":"")+(r.n!==null&&r.n<0?"closed":"")+'"><td class="n">'+(i+1)+'</td>'
-      +'<td data-label="Fit"><div><span class="pill '+r.f.cls+'">'+esc(r.f.label)+"</span>"+why+"</div></td>"
+    return(r.broadStart?'<tr class="bdiv"><td colspan="7"><b>Worth a look</b> Close matches from related fields and programs open to any major'+(window.ORB_SHORT?". Your filters leave only these. Turn one off to see more":"")+'</td></tr>':'')+'<tr data-row="'+id+'" class="'+(r.broad?"broad ":"")+(l.id===justAdded?"just ":"")+(ORB_OPEN[l.id]?"open ":"")+(st?"mine ":"")+(r.n!==null&&r.n<0?"closed":"")+'"><td class="n">'+(i+1)+'</td>'
+      +'<td data-label="Fit"><div><span class="pill '+(r.broad?"p-open":r.f.cls)+'">'+esc(r.broad?"Worth a look":r.f.label)+"</span>"+(r.broad?'<div class="why det">'+esc(r.broadWhy)+"</div>":why)+"</div></td>"
       +'<td class="co" data-label="Organization"><div>'+esc(l.co)+(l.loc?'<div class="why">'+esc(l.loc)+"</div>":"")+'<div class="tags">'+gtag+ttag+"</div></div></td>"
       +'<td data-label="Role"><div><span class="rname">'+esc(l.role)+'</span>'+(isNew(l)?' <span class="newb">New</span>':'')+(l.letters?' <span class="lchip">'+(typeof l.letters==="number"?l.letters+(l.letters===1?" letter":" letters"):"Letters")+'</span>':'')+'<div class="det">'+letw+'</div><div class="links">'+apply+addBtn+'<button type="button" class="more" data-more="'+id+'" aria-expanded="'+(!!ORB_OPEN[l.id])+'">'+(ORB_OPEN[l.id]?"Hide details":"Details")+'</button></div>'+cal+"</div></td>"
       +'<td class="pay" data-label="Pay"><div>'+esc(l.pay||"")+cov+"</div></td>"
@@ -1622,6 +1648,11 @@ addEventListener("resize",size);size();if(reduce){frame()}else requestAnimationF
 .df.wide{grid-column:1/-1}
 .dsrc{margin:10px 0 0;font-size:12px;color:var(--muted)}
 @media (max-width:1000px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.dgrid{grid-template-columns:1fr}.drow td::before{display:none}}
+/* broad matches divider */
+#rows tr.bdiv td{background:color-mix(in srgb,#1f44d6 7%,var(--card))!important;padding:10px 14px!important;font-size:13px;color:var(--muted);border-top:2px solid color-mix(in srgb,#1f44d6 30%,var(--line))!important}
+#rows tr.bdiv b{color:var(--ink);margin-right:8px;font-size:14px}
+#rows tr.broad .why.det{display:block}
+@media (max-width:760px){#rows tr.bdiv td::before{display:none}}
 /* progress */
 .pg{display:flex;gap:0;margin-top:10px;max-width:220px}
 .pg-s{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;font:inherit;background:none;border:0;padding:0;color:var(--muted)}

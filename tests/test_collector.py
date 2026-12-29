@@ -225,3 +225,10 @@ def test_law_student_only_roles_are_dropped():
     assert not is_undergrad_internship("Summer 2027 Legal Intern, Capital Punishment Project", "We seek 1L and 2L law students for the summer.")
     assert is_undergrad_internship("Summer 2027 Undergraduate Intern, Speech, Privacy and Technology Project", "Applicants must be matriculated undergraduate students.")
     assert is_undergrad_internship("Legal Intern, Tax", "Open to undergraduate students interested in law school.")
+
+
+def test_reminders_keep_hand_checked_listings():
+    import re
+    src = open("collector/reminders.py").read()
+    assert 'startswith("c")' not in src
+    assert re.fullmatch(r"c\d+", "c1735000000") and not re.fullmatch(r"c\d+", "cur-o-150")

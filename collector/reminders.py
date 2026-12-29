@@ -116,7 +116,7 @@ def main():
         weekly_users = [w for w in db.get("user_state", select="user_id,state") if (w.get("state") or {}).get("weekly")]
     if not states and not weekly_users:
         return
-    ids = sorted({lid for s in states for lid in (s["state"].get("mine") or {}) if not lid.startswith("c")})
+    ids = sorted({lid for s in states for lid in (s["state"].get("mine") or {}) if not re.fullmatch(r"c\d+", lid)})  # skip listings students typed in themselves
     listings = {}
     for i in range(0, len(ids), 150):
         chunk = ",".join(f'"{x}"' for x in ids[i:i + 150])

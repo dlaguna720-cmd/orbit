@@ -2675,3 +2675,57 @@ companies:
   - BIO
   checked: true
   name_checked: true
+- name: EMILYs List
+  ats: lever
+  token: emilyslist
+  groups:
+  - POL
+  checked: true
+  name_checked: true
+- name: DISCO
+  ats: ashby
+  token: disco
+  groups:
+  - POL
+  - CS
+  checked: true
+  name_checked: true
+- name: Filevine
+  ats: lever
+  token: filevine
+  groups:
+  - POL
+  - CS
+  checked: true
+  name_checked: true
+- name: Propel
+  ats: ashby
+  token: propel
+  groups:
+  - POL
+  - CS
+  checked: true
+  name_checked: true
+- name: Quorum
+  ats: ashby
+  token: quorum
+  groups:
+  - POL
+  - CS
+  checked: true
+  name_checked: true
+- name: Ashoka
+  ats: lever
+  token: ashoka
+  groups:
+  - POL
+  checked: true
+  name_checked: true
+- name: Global Strategy Group
+  ats: lever
+  token: globalstrategygroup
+  groups:
+  - POL
+  - COM
+  checked: true
+  name_checked: true

@@ -117,16 +117,20 @@ GROUPS = {
     "PSY": r"psycholog|people analytics|human resources|\bhr\b|talent|recruit|user research|ux research|"
            r"behavioral|social scien|sociolog|anthropolog|people operations|learning and development",
     "POL": r"policy|government|legal|law\b|compliance|paralegal|public affairs|legislat|advocacy|regulatory|"
-           r"political|civic|trust and safety",
+           r"political|civic|trust and safety|litigation|attorney|counsel|court|judicial|justice|civil rights|"
+           r"immigration|public interest|government relations|public sector|privacy|ethics|contracts",
     "EDU": r"educat|teach|tutor|curriculum|instruction|learning experience|youth|school|academic program",
 }
 GROUP_RE = {k: re.compile(v, re.I) for k, v in GROUPS.items()}
+# A legal or policy word in the job title decides the group, even when finance or tech words also appear.
+LEGAL_TITLE = re.compile(r"\b(legal|paralegal|litigation|attorney|counsel|law clerk|public policy|policy intern|"
+                         r"government (?:affairs|relations)|public affairs|legislative|judicial|court)\b", re.I)
 
 TAGS = [("Finance", r"financ|accounting|audit|bank|invest|trading|equity|tax\b|treasury|actuar|economics"),
         ("Marketing", r"marketing|brand|growth|advertis|sales|social media"),
         ("Media", r"communications|journalis|media|content|editorial|video|podcast|public relations"),
-        ("Law", r"legal|law\b|paralegal|compliance"),
-        ("Policy", r"policy|government|public affairs|advocacy|legislat"),
+        ("Law", r"legal|law\b|paralegal|compliance|litigation|attorney|counsel|court|judicial|justice"),
+        ("Policy", r"policy|government|public affairs|advocacy|legislat|civic|public sector"),
         ("Research", r"research"),
         ("Health", r"health|medical|clinical|pharma|biotech|patient"),
         ("Tech", r"software|data|machine learning|\bai\b|developer|cyber|engineer(?:ing)? intern.*software|cloud"),
@@ -149,6 +153,10 @@ def groups_for(title, dept="", text=""):
     if not scores:
         return "BUS", []
     ranked = sorted(scores, key=lambda g: -scores[g])
+    if LEGAL_TITLE.search(title) and "POL" in scores and ranked[0] != "POL":
+        ranked.remove("POL")
+        ranked.insert(0, "POL")
+        scores["POL"] = max(scores.values()) + 1
     top = ranked[0]
     also = [g for g in ranked[1:3] if scores[g] >= 2]
     return top, also

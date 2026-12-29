@@ -1120,3 +1120,143 @@ Canvas Medical|BIO,CS
 Nourish|BIO
 Season Health|BIO
 Foodsmart|BIO
+# --- Law and policy (added Dec 29)
+Clio|POL,CS
+Ironclad|POL,CS
+EvenUp|POL,CS
+Spellbook|POL,CS
+Casetext|POL,CS
+Everlaw|POL,CS
+Relativity|POL,CS
+DISCO|POL,CS
+LegalZoom|POL,BUS
+Rocket Lawyer|POL,BUS
+Filevine|POL,CS
+Lawmatics|POL,CS
+Litify|POL,CS
+Juro|POL,CS
+Lex Machina|POL,CS
+Docket Alarm|POL,CS
+Atrium|POL
+Axiom|POL,BUS
+Lawyers Committee for Civil Rights|POL
+American Civil Liberties Union|POL
+NRDC|POL,SCI
+Public Citizen|POL
+Equal Justice Initiative|POL
+Innocence Project|POL
+Vera Institute of Justice|POL
+Brennan Center for Justice|POL
+RAND Corporation|POL,SCI
+Brookings Institution|POL
+Center for Strategic and International Studies|POL
+Hoover Institution|POL
+Manhattan Institute|POL
+Pew Charitable Trusts|POL
+Center on Budget and Policy Priorities|POL,BUS
+Economic Policy Institute|POL,BUS
+Tax Foundation|POL,BUS
+Peterson Institute|POL,BUS
+Ballotpedia|POL,COM
+Fair Fight|POL
+When We All Vote|POL
+TurboVote|POL,CS
+Nava PBC|POL,CS
+Civilla|POL,ART
+Benefits Data Trust|POL,CS
+Propel|POL,CS
+Recidiviz|POL,CS
+Measures for Justice|POL,CS
+Ameelio|POL,CS
+Uptrust|POL,CS
+Bail Project|POL
+Lawfare|POL,COM
+SCOTUSblog|POL,COM
+Law360|POL,COM
+Bloomberg Law|POL,COM
+Thomson Reuters|POL,BUS
+LexisNexis|POL,CS
+Wolters Kluwer|POL,BUS
+FiscalNote|POL,CS
+Quorum|POL,CS
+Plural Policy|POL,CS
+Muck Rack|POL,COM
+Human Rights First|POL
+Kids in Need of Defense|POL
+RAICES|POL
+National Immigration Law Center|POL
+Immigrant Legal Resource Center|POL
+Asian Americans Advancing Justice|POL
+MALDEF|POL
+UnidosUS|POL
+Center for Democracy and Technology|POL,CS
+EPIC|POL,CS
+Access Now|POL,CS
+Fight for the Future|POL,CS
+Public Knowledge|POL,CS
+Tech:NYC|POL
+Chamber of Progress|POL,CS
+TechNet|POL,CS
+Center for Humane Technology|POL,CS
+Future of Life Institute|POL,CS
+Center for AI Safety|POL,CS
+Center for Security and Emerging Technology|POL,CS
+Institute for Progress|POL
+Federation of American Scientists|POL,SCI
+Clean Air Task Force|POL,SCI
+RMI|POL,SCI
+Energy Innovation|POL,SCI
+Evergreen Action|POL,SCI
+Sunrise Movement|POL,SCI
+Everytown|POL
+Giffords|POL
+Brady|POL
+Families USA|POL,BIO
+KFF|POL,BIO
+Commonwealth Fund|POL,BIO
+Robert Wood Johnson Foundation|POL,BIO
+Arnold Ventures|POL
+Schmidt Futures|POL,CS
+Emerson Collective|POL
+Ballmer Group|POL
+Hewlett Foundation|POL
+Walton Family Foundation|POL,EDU
+Lumina Foundation|POL,EDU
+New Profit|POL
+Echoing Green|POL
+Ashoka|POL
+AmeriCorps|POL,EDU
+Public Allies|POL
+Coro|POL
+New Leaders Council|POL
+Running Start|POL
+IGNITE|POL
+Emerge|POL
+EMILYs List|POL
+Run for Something|POL
+Swing Left|POL
+Indivisible|POL
+MoveOn|POL
+ActBlue|POL,CS
+WinRed|POL,CS
+NGP VAN|POL,CS
+Bonterra|POL,CS
+Hustle|POL,CS
+Mobilize|POL,CS
+Catalist|POL,CS
+TargetSmart|POL,CS
+Civis Analytics|POL,CS
+Data for Progress|POL,CS
+Navigator Research|POL
+Global Strategy Group|POL,COM
+SKDK|POL,COM
+Bully Pulpit Interactive|POL,COM
+Mercury Public Affairs|POL,COM
+Brunswick Group|POL,COM
+FGS Global|POL,COM
+Teneo|POL,BUS
+APCO Worldwide|POL,COM
+Akin|POL
+Holland & Knight|POL
+Brownstein|POL
+Covington|POL

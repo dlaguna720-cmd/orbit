@@ -209,3 +209,12 @@ def test_summary_trims_leading_punctuation():
     from classify import summary_from_text
     s = summary_from_text("In the role, you will build dashboards for the sales team and present to leaders every week.")
     assert s[0].isupper() and not s.startswith(",")
+
+
+def test_legal_titles_go_to_law_and_policy():
+    from classify import groups_for
+    top, also = groups_for("Legal Intern, Tax", "Legal")
+    assert top == "POL" and "BUS" in also
+    assert groups_for("Government Affairs Intern", "Public Policy")[0] == "POL"
+    assert groups_for("Software Engineer Intern", "Engineering")[0] == "CS"
+    assert groups_for("Finance Intern", "Finance", "comply with policy")[0] == "BUS"

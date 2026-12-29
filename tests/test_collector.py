@@ -218,3 +218,10 @@ def test_legal_titles_go_to_law_and_policy():
     assert groups_for("Government Affairs Intern", "Public Policy")[0] == "POL"
     assert groups_for("Software Engineer Intern", "Engineering")[0] == "CS"
     assert groups_for("Finance Intern", "Finance", "comply with policy")[0] == "BUS"
+
+
+def test_law_student_only_roles_are_dropped():
+    from classify import is_undergrad_internship
+    assert not is_undergrad_internship("Summer 2027 Legal Intern, Capital Punishment Project", "We seek 1L and 2L law students for the summer.")
+    assert is_undergrad_internship("Summer 2027 Undergraduate Intern, Speech, Privacy and Technology Project", "Applicants must be matriculated undergraduate students.")
+    assert is_undergrad_internship("Legal Intern, Tax", "Open to undergraduate students interested in law school.")

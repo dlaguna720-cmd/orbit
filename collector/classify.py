@@ -18,6 +18,9 @@ GRAD_ONLY_RE = re.compile(
     r"\b(ph\.?\s?d|doctoral|postdoc|post-doc|mba|j\.?d\.?|law student|law school|"
     r"master'?s|graduate student|graduate intern|medical student|pharm\.?d|residency|"
     r"m\.d\.|mfa)\b", re.I)
+# "Legal Intern" and "Law Clerk" posts are usually for law students; drop them when the text says so.
+LAW_STUDENT_ROLE = re.compile(r"\b(legal intern|law clerk|legal fellow|summer associate|law intern)\b", re.I)
+LAW_STUDENT_TEXT = re.compile(r"\b(law students?|j\.?d\.? (?:students?|candidates?)|1ls?|2ls?|3ls?|first-year law|second-year law)\b", re.I)
 NOT_STUDENT_RE = re.compile(r"\b(senior|staff|principal|director|manager|head of|lead|"
                             r"vp|vice president|internal|international|recruiter for intern)\b", re.I)
 UNPAID_RE = re.compile(r"(?<!not an )(?<!not a )\bunpaid (?:internship|position|role|opportunity)\b|"
@@ -86,6 +89,9 @@ def is_undergrad_internship(title, text=""):
     if NOT_STUDENT_RE.search(re.sub(r"\binternships?\b|\binterns?\b", "", title, flags=re.I)):
         return False
     if GRAD_ONLY_RE.search(title):
+        return False
+    if LAW_STUDENT_ROLE.search(title) and not re.search(r"undergrad", title, re.I) and LAW_STUDENT_TEXT.search(text[:5000]) \
+            and not re.search(r"undergraduate|college students", text[:5000], re.I):
         return False
     if UNPAID_RE.search(title + " " + text[:3000]):
         return False

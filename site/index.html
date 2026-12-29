@@ -1560,7 +1560,7 @@ if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.cl
 .moon-legend button:hover,.moon-legend button:focus-visible,.moon-legend button.on{background:rgba(255,255,255,.24);outline:none}
 .moon-legend button span{width:8px;height:8px;border-radius:50%}
 .moon-legend button em{font-style:normal;opacity:.75}
-@media (max-width:820px){.cover .intro{grid-template-columns:1fr!important}.hero-planet{display:block!important;height:250px;margin:-10px 0 -6px;order:-1}.moon-jump{margin-top:20px}}
+@media (max-width:820px){.cover .intro{grid-template-columns:1fr!important}.hero-planet{display:block!important;height:220px;margin:-18px 0 -28px;order:-1}.moon-jump{margin-top:20px}}
 </style>
 <script>
 (function(){
@@ -1601,7 +1601,7 @@ if(m===hover||m===pinned||m.hi>0.05){g.strokeStyle="rgba(255,255,255,"+(0.35+0.5
 g.globalAlpha=dim;const gr=g.createRadialGradient(p.x-r*0.4,p.y-r*0.45,r*0.15,p.x,p.y,r);gr.addColorStop(0,lighten(c));gr.addColorStop(1,c);g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,r,0,6.283);g.fill();
 g.fillStyle="rgba(10,16,70,.28)";g.beginPath();g.arc(p.x+r*0.28,p.y+r*0.22,r*0.86,0,6.283);g.arc(p.x,p.y,r,0,6.283,true);g.fill();g.globalAlpha=1}
 function lighten(h){const n=parseInt(h.slice(1),16),r=n>>16,gg=n>>8&255,b=n&255,f=v=>Math.round(v+(255-v)*0.45);return"rgb("+f(r)+","+f(gg)+","+f(b)+")"}
-function label(m){if(!m||!m.p){tip.classList.remove("on");return}const n=counts[m.k]||0;tip.innerHTML='<b><i style="background:'+COLORS[m.k]+'"></i>'+NAMES[m.k]+'</b><small>'+n+(n===1?" internship":" internships")+' open now · click to see them</small>';tip.style.left=Math.max(tip.offsetWidth/2+6,Math.min(W-tip.offsetWidth/2-6,m.p.x))+"px";tip.style.top=(m.p.y-m.r)+"px";tip.classList.add("on")}
+function label(m){if(!m||!m.p){tip.classList.remove("on");return}const n=counts[m.k]||0;tip.innerHTML='<b><i style="background:'+COLORS[m.k]+'"></i>'+NAMES[m.k]+'</b><small>'+n+(n===1?" internship":" internships")+' open now · '+(matchMedia('(hover: none)').matches?'tap':'click')+' to see them</small>';tip.style.left=Math.max(tip.offsetWidth/2+6,Math.min(W-tip.offsetWidth/2-6,m.p.x))+"px";tip.style.top=(m.p.y-m.r)+"px";tip.classList.add("on")}
 function frame(){const G=geo();g.clearRect(0,0,W,H);drawStars();
 const back=moons.filter(m=>Math.sin(m.a)<0),front=moons.filter(m=>Math.sin(m.a)>=0);
 orbitPaths(G,false);back.sort((a,b)=>Math.sin(a.a)-Math.sin(b.a)).forEach(m=>moon(m,G));ring(G,false);planet(G);ring(G,true);orbitPaths(G,true);front.sort((a,b)=>Math.sin(a.a)-Math.sin(b.a)).forEach(m=>moon(m,G));
@@ -1775,6 +1775,50 @@ body.dark .flagged,body.dark .rep{color:var(--muted);background:transparent}
 body.dark .cart{background:#3b5bff}
 body.dark .acct-btn{color:#fff}
 body.dark .empty-art{color:var(--muted)}
+
+/* ---- phone layout pass ---- */
+@media (max-width:760px){
+  #rows tr:not(.drow):not(.bdiv){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"fit due" "co co" "role role" "pay pay" "st st";gap:6px 10px;padding:14px 14px 12px!important}
+  #rows tr:not(.drow):not(.bdiv) td{display:block!important;padding:0!important;border:0!important;min-width:0}
+  #rows tr:not(.drow):not(.bdiv) td::before{display:none!important}
+  #rows tr td.n,#rows tr:not(.drow):not(.bdiv) td.n{display:none!important}
+  #rows td[data-label="Fit"]{grid-area:fit;align-self:center}
+  #rows td[data-label="Fit"] .why:not(.det){display:none}
+  #rows tr.broad td[data-label="Fit"] .why{display:inline!important;margin-left:6px;font-size:12px}
+  #rows td[data-label="Fit"]>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+  #rows td.due{grid-area:due;align-self:center;text-align:right;white-space:nowrap;font-size:13px}
+  #rows td.co{grid-area:co;font-size:15px}
+  #rows td.co .why{font-size:12.5px}
+  #rows td[data-label="Role"]{grid-area:role}
+  #rows td[data-label="Role"] .rname{font-size:15px;line-height:1.3}
+  #rows td.pay{grid-area:pay;font-size:13.5px;color:var(--muted)}
+  #rows td.pay:empty{display:none!important}
+  #rows td.st{grid-area:st}
+  #rows tr:not(.mine) td.st{display:none!important}
+  #rows .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+  #rows .links .btn,#rows .links .add,#rows .links .apply{white-space:nowrap;padding:9px 14px;min-height:40px}
+  #rows .more{margin-left:auto;padding:8px 2px}
+  #rows tr.drow{display:block;margin-top:-10px;border-top-left-radius:0;border-top-right-radius:0}
+  #rows tr.drow td{display:block!important;padding:0 12px 12px!important;border:0!important}
+  #rows tr.drow td.n{display:none!important}
+  .dpanel{padding:10px 12px}
+  .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .bar{column-gap:2px}
+  .bar .tab{order:1;padding:10px 6px;font-size:14px;white-space:nowrap}
+  .bar .tab b{margin-left:4px}
+  .bar .grow{order:2;flex-basis:100%;height:0}
+  .bar #filtBtn{order:3;flex:1}
+  .bar .swipe-btn{order:4;flex:1;justify-content:center}
+  .bar #openAdd{order:5;flex:1}
+  .bar #filtBtn,.bar .swipe-btn,.bar #openAdd{white-space:nowrap;padding:9px 6px;font-size:14px;min-width:0}
+  .bar .tab+.tab{margin-left:0}
+  .bar #copyList{order:6}
+  .cart{padding:10px 14px!important;font-size:14px!important;bottom:70px!important;right:12px!important;border-radius:999px!important}
+  main,.wrap{padding-bottom:12px}
+  body{padding-bottom:84px}
+  .week-row .wk{min-width:200px}
+}
+@media (max-width:380px){.bar .tab{padding:10px 4px;font-size:13px}.bar #filtBtn,.bar .swipe-btn,.bar #openAdd{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.wk,.pg-s i,.sheet.loading::before{transition:none;animation:none}}
 </style>
 <script>

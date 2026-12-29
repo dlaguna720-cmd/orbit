@@ -2729,3 +2729,14 @@ companies:
   - COM
   checked: true
   name_checked: true
+- name: ACLU internships
+  ats: greenhouse
+  token: acluinternships
+  groups:
+  - POL
+
+- name: ACLU of Northern California
+  ats: greenhouse
+  token: aclunc
+  groups:
+  - POL
